@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | SmartShop AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            background:
+                radial-gradient(circle at 10% 15%, #45218a55, transparent 30%),
+                radial-gradient(circle at 90% 80%, #0755a955, transparent 30%),
+                #080b20;
+        }
+
+        .topbar {
+            min-height: 75px;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ffffff18;
+            background: #080b20cc;
+            backdrop-filter: blur(15px);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #b78aff, #53c8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .top-links a {
+            color: #cbd5f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .top-links a:hover {
+            color: #a98aff;
+        }
+
+        .dashboard {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 22px 50px;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome small {
+            color: #9e8bff;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .welcome h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 12px 0;
+        }
+
+        .welcome p {
+            color: #aab4d3;
+            margin: 0;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 22px;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, #171d3bdc, #10162fdc);
+            border: 1px solid #ffffff18;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px #0004;
+            backdrop-filter: blur(15px);
+        }
+
+        .profile-card {
+            padding: 30px 24px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 43px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #963dff, #168cff);
+            border: 4px solid #ffffff25;
+            box-shadow: 0 0 30px #8251ff65;
+        }
+
+        .profile-card h2 {
+            margin: 8px 0;
+            font-size: 23px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-card .email {
+            color: #aeb9d8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .member-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            color: #b8a5ff;
+            background: #8c62ff20;
+            border: 1px solid #9b7aff50;
+            font-size: 12px;
+        }
+
+        .profile-divider {
+            height: 1px;
+            background: #ffffff18;
+            margin: 25px 0;
+        }
+
+        .profile-info {
+            text-align: left;
+        }
+
+        .profile-info div {
+            margin: 17px 0;
+        }
+
+        .profile-info small {
+            color: #8996bd;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .profile-info strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .right-content {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .quick-section {
+            padding: 25px;
+        }
+
+        .section-heading {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .quick-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-height: 105px;
+            padding: 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            background: #ffffff08;
+            border: 1px solid #ffffff16;
+            transition: .25s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+            background: #8055ff20;
+            border-color: #9d7aff80;
+            box-shadow: 0 8px 25px #7545ff20;
+        }
+
+        .quick-icon {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 25px;
+            background: linear-gradient(135deg, #8247e9, #246de9);
+        }
+
+        .quick-card h3 {
+            font-size: 15px;
+            margin: 0 0 7px;
+        }
+
+        .quick-card p {
+            font-size: 12px;
+            color: #9da9cb;
+            margin: 0;
+        }
+
+        .ai-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 28px;
+            background: linear-gradient(110deg, #5126a8, #174a9c);
+            border: 1px solid #ffffff25;
+            border-radius: 20px;
+        }
+
+        .ai-banner h2 {
+            margin: 0 0 10px;
+            font-size: 21px;
+        }
+
+        .ai-banner p {
+            color: #e0e5ff;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 520px;
+        }
+
+        .ai-banner .ai-icon {
+            position: absolute;
+            right: 28px;
+            top: 22px;
+            font-size: 55px;
+            opacity: .8;
+        }
+
+        .banner-button {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 11px 18px;
+            border-radius: 9px;
+            color: #35206c;
+            background: white;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            border: 0;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ff647c55;
+            border-radius: 10px;
+            background: #ff496519;
+            color: #ff8799;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .logout-button:hover {
+            background: #ff496535;
+        }
+
+        #accountMessage {
+            color: #b8c5e8;
+            font-size: 13px;
+            margin-top: 15px;
+            min-height: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #7783a8;
+            font-size: 12px;
+            border-top: 1px solid #ffffff12;
+        }
+
+        @media(max-width: 850px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                max-width: 100%;
+            }
+        }
+
+        @media(max-width: 520px) {
+            .topbar {
+                justify-content: center;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .quick-section {
+                padding: 18px;
+            }
+
+            .ai-banner .ai-icon {
+                font-size: 38px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">✦ SmartShop AI</div>
+
+    <nav class="top-links">
+        <a href="/">Home</a>
+        <a href="/cart">My Cart</a>
+        <a href="/orders">My Orders</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome">
+        <small>YOUR PERSONAL DASHBOARD</small>
+        <h1>Welcome back, <span id="welcomeName">User</span> 👋</h1>
+        <p>Manage your account and explore your personalized shopping experience.</p>
+    </section>
+
+    <div class="main-grid">
+
+        <!-- PROFILE SECTION -->
+        <section class="glass-card profile-card">
+
+            <div class="avatar" id="profileAvatar">U</div>
+
+            <h2 id="accountName">Loading...</h2>
+            <p class="email" id="accountEmail">Loading email...</p>
+
+            <span class="member-badge">✦ SmartShop Member</span>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-info">
+                <div>
+                    <small>FULL NAME</small>
+                    <strong id="profileName">Loading...</strong>
+                </div>
+
+                <div>
+                    <small>EMAIL ADDRESS</small>
+                    <strong id="profileEmail">Loading...</strong>
+                </div>
+
+                <div>
+                    <small>ACCOUNT STATUS</small>
+                    <strong style="color:#55e6a5;">● Active</strong>
+                </div>
+            </div>
+
+            <p id="accountMessage">Loading account details...</p>
+
+            <div class="profile-divider"></div>
+
+            <button class="logout-button" onclick="logout()">
+                ⇥ Logout from Account
+            </button>
+
+        </section>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="right-content">
+
+            <div class="glass-card quick-section">
+
+                <h2 class="section-heading">⚡ Quick Access</h2>
+
+                <div class="quick-grid">
+
+                    <a href="/orders" class="quick-card">
+                        <div class="quick-icon">📦</div>
+                        <div>
+                            <h3>My Orders</h3>
+                            <p>View and track your orders</p>
+                        </div>
+                    </a>
+
+                    <a href="/cart" class="quick-card">
+                        <div class="quick-icon">🛒</div>
+                        <div>
+                            <h3>Shopping Cart</h3>
+                            <p>Manage your cart products</p>
+                        </div>
+                    </a>
+
+                    <a href="/" class="quick-card">
+                        <div class="quick-icon">🛍️</div>
+                        <div>
+                            <h3>Continue Shopping</h3>
+                            <p>Discover amazing products</p>
+                        </div>
+                    </a>
+
+                    <a href="/?openAI=1#shop" class="quick-card">
+                        <div class="quick-icon">✨</div>
+                        <div>
+                            <h3>Explore AI Shopping</h3>
+                            <p>Chat with Gemini AI shopping assistant</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- AI BANNER -->
+            <div class="ai-banner">
+                <div class="ai-icon">🤖</div>
+
+                <h2>Your Smart Shopping Journey Starts Here!</h2>
+
+                <p>
+                    Discover products, explore personalized recommendations
+                    and enjoy a smarter shopping experience with SmartShop AI.
+                </p>
+
+                <a href="/" class="banner-button">
+                    Explore Store →
+                </a>
+            </div>
+
+            <div class="glass-card quick-section">
+                <h2 class="section-heading">💎 Account Benefits</h2>
+
+                <div class="quick-grid">
+
+                    <div class="quick-card">
+                        <div class="quick-icon">🔐</div>
+                        <div>
+                            <h3>Secure Account</h3>
+                            <p>Your account is protected</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-card">
+                        <div class="quick-icon">⚡</div>
+                        <div>
+                            <h3>Smart Experience</h3>
+                            <p>Easy and fast shopping</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<footer class="footer">
+    © 2026 SmartShop AI | Intelligent Shopping Experience
+</footer>
+
+<script>
+async function loadAccount() {
+    try {
+        const response = await fetch("/api/me");
+        const user = await response.json();
+
+        if (!response.ok || !user.logged_in) {
+            window.location.href = "/login";
+            return;
+        }
+
+        const name = user.name || "SmartShop User";
+        const email = user.email || "";
+
+        document.getElementById("accountName").textContent = name;
+        document.getElementById("accountEmail").textContent = email;
+
+        document.getElementById("profileName").textContent = name;
+        document.getElementById("profileEmail").textContent = email;
+
+        document.getElementById("welcomeName").textContent =
+            name.split(" ")[0];
+
+        document.getElementById("profileAvatar").textContent =
+            name.trim().charAt(0).toUpperCase() || "U";
+
+        document.getElementById("accountMessage").textContent =
+            "✓ Your account is loaded successfully!";
+
+    } catch (error) {
+        document.getElementById("accountMessage").textContent =
+            "Account load nahi hua. Server check karein.";
+    }
+}
+
+async function logout() {
+    const confirmed = confirm("Are you sure you want to logout?");
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch("/api/logout", {
+            method: "POST"
+        });
+
+        if (response.ok) {
+            window.location.href = "/";
+        } else {
+            alert("Logout nahi ho paya. Dobara try karein.");
+        }
+
+    } catch (error) {
+        alert("Server error. Logout dobara try karein.");
+    }
+}
+
+loadAccount();
+</script>
+
+</body>
+</html>

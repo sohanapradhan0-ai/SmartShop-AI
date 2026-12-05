@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Reviews | SmartShop AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .review {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .stars {
+            color: orange;
+            font-size: 20px;
+        }
+
+        button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2457d6;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <p>
+        <a href="/admin">← Back to Admin Dashboard</a>
+    </p>
+
+    <h1>Customer Reviews Management</h1>
+
+    <p>Manage customer product reviews.</p>
+
+    <div id="reviews">
+        Loading reviews...
+    </div>
+
+</div>
+
+
+<script>
+
+async function loadReviews() {
+
+    const box = document.getElementById('reviews');
+
+    try {
+
+        const response = await fetch('/api/admin/reviews');
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            box.textContent = data.error || 'Unable to load reviews.';
+            return;
+        }
+
+        if (data.length === 0) {
+            box.textContent = 'No customer reviews found.';
+            return;
+        }
+
+        box.innerHTML = '';
+
+        data.forEach(review => {
+
+            const card = document.createElement('div');
+
+            card.className = 'review';
+
+            const title = document.createElement('h3');
+
+            title.textContent =
+                review.product_name + ' — ' + review.customer_name;
+
+            const email = document.createElement('p');
+
+            email.textContent = review.customer_email;
+
+            const stars = document.createElement('div');
+
+            stars.className = 'stars';
+
+            stars.textContent =
+                '★'.repeat(review.rating) +
+                '☆'.repeat(5 - review.rating);
+
+            const text = document.createElement('p');
+
+            text.textContent = review.review_text;
+
+            const date = document.createElement('small');
+
+            date.textContent = review.created_at;
+
+            const deleteButton = document.createElement('button');
+
+            deleteButton.textContent = 'Delete Review';
+
+            deleteButton.addEventListener('click', async function() {
+
+                if (!confirm('Are you sure you want to delete this review?')) {
+                    return;
+                }
+
+                const result = await fetch(
+                    '/api/admin/reviews/' + review.id,
+                    {
+                        method: 'DELETE'
+                    }
+                );
+
+                const answer = await result.json();
+
+                if (!result.ok) {
+                    alert(answer.error || 'Delete failed');
+                    return;
+                }
+
+                loadReviews();
+
+            });
+
+            card.append(
+                title,
+                email,
+                stars,
+                text,
+                date,
+                document.createElement('br'),
+                deleteButton
+            );
+
+            box.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        box.textContent = 'Network error.';
+
+    }
+
+}
+
+loadReviews();
+
+</script>
+
+</body>
+</html>

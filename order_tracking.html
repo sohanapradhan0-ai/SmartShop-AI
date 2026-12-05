@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Order | SmartShop AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .tracking-container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 14px;
+        }
+
+        .tracking-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tracking-header h2 {
+            color: #14244a;
+        }
+
+        .order-details {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .order-details p {
+            margin: 10px 0;
+            color: #444;
+        }
+
+        .timeline {
+            margin: 30px 0;
+            padding-left: 10px;
+        }
+
+        .tracking-step {
+            display: flex;
+            gap: 18px;
+            min-height: 85px;
+            position: relative;
+        }
+
+        .tracking-step:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 32px;
+            height: 53px;
+            width: 3px;
+            background: #d1d5db;
+        }
+
+        .tracking-step.completed:not(:last-child)::before {
+            background: #16a34a;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            background: #d1d5db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .tracking-step.completed .step-circle {
+            background: #16a34a;
+        }
+
+        .tracking-step.current .step-circle {
+            background: #2563eb;
+            box-shadow: 0 0 0 5px #dbeafe;
+        }
+
+        .step-content h4 {
+            margin: 4px 0;
+            color: #333;
+        }
+
+        .step-content p {
+            margin: 5px 0;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .tracking-step.completed .step-content h4 {
+            color: #15803d;
+        }
+
+        .tracking-step.current .step-content h4 {
+            color: #2563eb;
+        }
+
+        .cancelled-box {
+            padding: 18px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .tracking-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .tracking-links a {
+            padding: 11px 17px;
+            background: #14244a;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        @media(max-width: 600px) {
+            .tracking-container {
+                margin: 15px;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartShop AI</h1>
+    <p>Track Your Order</p>
+</header>
+
+<main>
+
+<section class="tracking-container">
+
+    <div class="tracking-header">
+        <h2>Order Tracking</h2>
+        <p>Track your SmartShop AI order status</p>
+    </div>
+
+    <div class="order-details">
+
+        <h3>Order #{{ order.id }}</h3>
+
+        <p>
+            <strong>Total Amount:</strong>
+            ₹{{ "%.2f"|format(order.total|float) }}
+        </p>
+
+        <p>
+            <strong>Order Date:</strong>
+            {{ order.created_at or "Not available" }}
+        </p>
+
+        <p>
+            <strong>Customer:</strong>
+            {{ order.delivery_name or "Not available" }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ order.delivery_phone or "Not available" }}
+        </p>
+
+        <p>
+            <strong>Delivery Address:</strong>
+            {{ order.delivery_address or "Not available" }}
+        </p>
+
+        <p>
+            <strong>Current Status:</strong>
+            {{ order.status }}
+        </p>
+
+    </div>
+
+    {% if order.status|lower == 'cancelled' %}
+
+        <div class="cancelled-box">
+            This order has been cancelled.
+        </div>
+
+    {% else %}
+
+        <h3>Tracking Progress</h3>
+
+        <div class="timeline">
+
+            {% for step in tracking_steps %}
+
+                <div class="tracking-step
+                    {% if step.completed %}completed{% endif %}
+                    {% if step.current %}current{% endif %}">
+
+                    <div class="step-circle">
+                        {% if step.completed %}
+                            ✓
+                        {% else %}
+                            {{ loop.index }}
+                        {% endif %}
+                    </div>
+
+                    <div class="step-content">
+
+                        <h4>{{ step.name }}</h4>
+
+                        {% if step.current %}
+                            <p>Current order status</p>
+                        {% elif step.completed %}
+                            <p>Completed</p>
+                        {% else %}
+                            <p>Waiting for update</p>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+    <div class="tracking-links">
+        <a href="/orders">My Orders</a>
+        <a href="/">Continue Shopping</a>
+    </div>
+
+</section>
+
+</main>
+
+</body>
+</html>

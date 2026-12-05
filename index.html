@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Shop smarter with SmartShop AI. Discover products, compare features and get personalized recommendations."
+    >
+
+    <title>SmartShop AI - Online Shopping</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <!-- ================= FLASH SALE CSS ================= -->
+    <style>
+        .flash-sale-section {
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #fff0f0, #fff8e8);
+            border: 1px solid #ffd7d7;
+        }
+
+        .flash-sale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .flash-sale-label {
+            color: #e63946;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .flash-sale-header h2 {
+            margin: 7px 0;
+            color: #c62828;
+            font-size: 27px;
+        }
+
+        .flash-sale-header p {
+            margin: 0;
+            color: #666;
+        }
+
+        .flash-countdown {
+            background: #c62828;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 145px;
+        }
+
+        .flash-countdown span {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        #flashCountdown {
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .flash-sale-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .flash-product-card {
+            background: white;
+            border-radius: 14px;
+            padding: 14px;
+            position: relative;
+            box-shadow: 0 3px 12px #00000010;
+            overflow: hidden;
+        }
+
+        .flash-product-card img {
+            width: 100%;
+            height: 165px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .flash-discount {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #e53935;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .flash-product-card h3 {
+            font-size: 15px;
+            margin: 12px 0 7px;
+            color: #222;
+        }
+
+        .flash-product-card .flash-price {
+            font-size: 19px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .flash-product-card .flash-original {
+            color: #888;
+            text-decoration: line-through;
+            font-size: 13px;
+            margin-left: 7px;
+        }
+
+        .flash-product-card .flash-stock {
+            color: #16834a;
+            font-size: 12px;
+            margin: 8px 0;
+        }
+
+        .flash-product-card button {
+            width: 100%;
+            padding: 10px;
+            background: #e53935;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .flash-product-card button:hover {
+            background: #b71c1c;
+        }
+
+        @media(max-width: 500px) {
+            .flash-sale-section {
+                padding: 15px;
+            }
+
+            .flash-countdown {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- ================= GEMINI CHATBOT CSS ================= -->
+    <style>
+        #aiChatButton {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2874f0, #7048e8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 5px 22px #0004;
+            border: none;
+        }
+
+        #aiChatWindow {
+            display: none;
+            position: fixed;
+            right: 25px;
+            bottom: 100px;
+            width: 370px;
+            max-width: calc(100vw - 30px);
+            height: 500px;
+            max-height: 75vh;
+            background: white;
+            border-radius: 17px;
+            box-shadow: 0 8px 35px #0004;
+            z-index: 9999;
+            overflow: hidden;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+        }
+
+        .ai-chat-header {
+            background: linear-gradient(135deg, #2874f0, #7048e8);
+            color: white;
+            padding: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat-header strong {
+            font-size: 16px;
+        }
+
+        .ai-chat-header small {
+            display: block;
+            margin-top: 5px;
+            opacity: .9;
+        }
+
+        .ai-chat-header button {
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        #aiChatMessages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f4f6fb;
+        }
+
+        .ai-message {
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            border-radius: 13px;
+            max-width: 86%;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .bot-message {
+            background: white;
+            color: #222;
+            border: 1px solid #e5e7eb;
+        }
+
+        .user-message {
+            background: #2874f0;
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-chat-input {
+            display: flex;
+            padding: 12px;
+            gap: 8px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .ai-chat-input input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .ai-chat-input input:focus {
+            border-color: #2874f0;
+        }
+
+        .ai-chat-input button {
+            width: 43px;
+            height: 43px;
+            border: none;
+            border-radius: 50%;
+            background: #2874f0;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .ai-chat-input button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        @media(max-width: 480px) {
+            #aiChatWindow {
+                right: 10px;
+                left: 10px;
+                bottom: 85px;
+                width: auto;
+                height: 70vh;
+            }
+
+            #aiChatButton {
+                right: 17px;
+                bottom: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body class="store-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="shop-header">
+
+        <a class="brand" href="/" aria-label="SmartShop AI Home">
+            <span class="brand-icon" aria-hidden="true">🛍️</span>
+            <span>
+                <strong>SmartShop <b>AI</b></strong>
+                <small>Smart Shopping · Better Choices</small>
+            </span>
+        </a>
+
+        <form id="searchForm" class="top-search" role="search">
+            <span aria-hidden="true">⌕</span>
+            <input
+                id="searchInput"
+                type="search"
+                name="search"
+                placeholder="Search products, brands and categories..."
+                aria-label="Search products"
+                autocomplete="off"
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <nav class="header-actions" aria-label="Account navigation">
+
+            <button type="button" onclick="window.location.href='/account'">
+                ♙ My Account
+            </button>
+
+            <button type="button" onclick="window.location.href='/cart'">
+                🛒 Cart
+            </button>
+
+            <button type="button" onclick="window.location.href='/orders'">
+                📦 My Orders
+            </button>
+
+            {% if session.get('user_role') == 'admin' %}
+            <button
+                type="button"
+                onclick="window.location.href='/admin'"
+                style="background:#f59e0b; color:#14244a; font-weight:bold;"
+            >
+                ⚙️ Admin Dashboard
+            </button>
+            {% endif %}
+
+            <button
+                type="button"
+                id="logoutButton"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+            <a href="/wishlist">❤️ Wishlist</a>
+            <a href="/compare">⚖ Compare Products</a>
+
+        </nav>
+    </header>
+
+    <main class="store-main">
+
+        <!-- ================= CATEGORIES ================= -->
+        <nav class="category-menu" aria-label="Product categories">
+
+            <button
+                type="button"
+                class="active"
+                data-category="all"
+                onclick="selectCategory('all')"
+                aria-pressed="true"
+            >
+                <span aria-hidden="true">▦</span>
+                All
+            </button>
+
+            <button
+                type="button"
+                data-category="fashion"
+                onclick="selectCategory('fashion')"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">👕</span>
+                Fashion
+            </button>
+
+            <button
+                type="button"
+                data-category="mobiles"
+                onclick="selectCategory('mobiles')"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">📱</span>
+                Mobiles
+            </button>
+
+            <button
+                type="button"
+                data-category="electronics"
+                onclick="selectCategory('electronics')"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">💻</span>
+                Electronics
+            </button>
+
+            <button
+                type="button"
+                data-category="beauty"
+                onclick="selectCategory('beauty')"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">💄</span>
+                Beauty
+            </button>
+
+            <button
+                type="button"
+                data-category="home"
+                onclick="selectCategory('home')"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">🏠</span>
+                Home
+            </button>
+
+        </nav>
+
+        <!-- ================= HERO BANNER ================= -->
+        <section class="hero-banner" aria-label="Shopping offers">
+
+            <div class="hero-copy">
+                <p class="offer-label">LIMITED TIME OFFER</p>
+
+                <h1>
+                    Big Deals,<br>
+                    <span>Smarter Shopping</span>
+                </h1>
+
+                <p>
+                    Top products | Great prices | AI recommendations
+                </p>
+
+                <button
+                    type="button"
+                    onclick="showSection('shop')"
+                >
+                    Shop Now →
+                </button>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <span>👚</span>
+                <span>📱</span>
+                <span>🎧</span>
+                <span>⌚</span>
+                <span>👟</span>
+                <span>👜</span>
+            </div>
+
+        </section>
+
+        <!-- ================= FLASH SALE ================= -->
+        <section id="flashSaleSection" class="flash-sale-section">
+
+            <div class="flash-sale-header">
+
+                <div>
+                    <span class="flash-sale-label">
+                        ⚡ LIMITED TIME DEALS
+                    </span>
+
+                    <h2>🔥 Flash Sale</h2>
+
+                    <p>
+                        Grab amazing deals before time runs out!
+                    </p>
+                </div>
+
+                <div class="flash-countdown">
+                    <span>Sale ends in</span>
+                    <div id="flashCountdown">Loading...</div>
+                </div>
+
+            </div>
+
+            <div id="flashSaleProducts" class="flash-sale-products">
+                <p>Loading flash sale products...</p>
+            </div>
+
+        </section>
+
+        <!-- ================= ALL PRODUCTS ================= -->
+        <section id="shop" class="store-section">
+
+            <div class="section-heading">
+                <h2>
+                    <span aria-hidden="true">🔥</span>
+                    Deals for You
+                </h2>
+
+                <button
+                    type="button"
+                    onclick="selectCategory('all')"
+                >
+                    View All →
+                </button>
+            </div>
+
+            <p
+                id="status"
+                class="status-line"
+                role="status"
+                aria-live="polite"
+            >
+                Loading products...
+            </p>
+
+            <div
+                id="products"
+                class="products"
+                aria-live="polite"
+            >
+                <p>Loading products...</p>
+            </div>
+
+        </section>
+
+        <!-- ================= AI RECOMMENDATIONS ================= -->
+        <section
+            id="recommendationSection"
+            class="store-section recommendation-section"
+        >
+
+            <div class="section-heading">
+                <div>
+                    <h2>
+                        <span aria-hidden="true">✨</span>
+                        Recommended for You
+                    </h2>
+
+                    <p>
+                        Discover products selected for your interests
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="loadRecommendations()"
+                >
+                    Refresh →
+                </button>
+            </div>
+
+            <div
+                id="recommendations"
+                class="products"
+                aria-live="polite"
+            >
+                <p>Loading recommendations...</p>
+            </div>
+
+        </section>
+
+        <!-- ================= RECENTLY VIEWED ================= -->
+        <section
+            id="recentlyViewedSection"
+            class="store-section recently-viewed-section"
+        >
+
+            <div class="section-heading">
+                <div>
+                    <h2>
+                        <span aria-hidden="true">🕘</span>
+                        Recently Viewed
+                    </h2>
+
+                    <p>
+                        Products you viewed recently
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="loadRecentlyViewed()"
+                >
+                    Refresh →
+                </button>
+            </div>
+
+            <div
+                id="recentlyViewed"
+                class="products"
+                aria-live="polite"
+            >
+                <p>Loading recently viewed products...</p>
+            </div>
+
+        </section>
+
+        <p
+            id="message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="store-footer">
+        <p>
+            SmartShop AI — Smart Shopping, Better Choices
+        </p>
+
+        <p>
+            Find the right products with smarter recommendations.
+        </p>
+
+        <p>
+            Developed by Sohan
+        </p>
+    </footer>
+
+    <!-- ================= GEMINI CHATBOT ================= -->
+
+    <button
+        type="button"
+        id="aiChatButton"
+        onclick="toggleAIChat()"
+        aria-label="Open AI shopping assistant"
+    >
+        🤖
+    </button>
+
+    <div
+        id="aiChatWindow"
+        role="dialog"
+        aria-label="SmartShop AI Shopping Assistant"
+        aria-hidden="true"
+    >
+
+        <div class="ai-chat-header">
+            <div>
+                <strong>🤖 SmartShop AI Assistant</strong>
+                <small>Powered by Gemini AI · Developed by Sohan</small>
+            </div>
+
+            <button
+                type="button"
+                onclick="toggleAIChat()"
+                aria-label="Close chatbot"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div id="aiChatMessages" aria-live="polite">
+
+            <div class="ai-message bot-message">
+                Hello! 👋 Welcome to SmartShop AI.
+
+                I am your personal shopping assistant powered by Gemini AI.
+
+                Ask me about smartphones, electronics, fashion, beauty products and more!
+
+                I can help you find products according to your budget.
+            </div>
+
+        </div>
+
+        <div class="ai-chat-input">
+
+            <input
+                type="text"
+                id="aiChatInput"
+                placeholder="Ask me anything..."
+                maxlength="2000"
+                autocomplete="off"
+                onkeydown="if(event.key === 'Enter') sendAIMessage()"
+            >
+
+            <button
+                type="button"
+                id="aiSendButton"
+                onclick="sendAIMessage()"
+                aria-label="Send message"
+            >
+                ➤
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= MAIN JAVASCRIPT ================= -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+    <!-- ================= GEMINI CHATBOT JAVASCRIPT ================= -->
+    <script>
+
+        function toggleAIChat() {
+
+            const chat = document.getElementById("aiChatWindow");
+
+            const isOpening = chat.style.display !== "flex";
+
+            chat.style.display = isOpening ? "flex" : "none";
+
+            chat.setAttribute(
+                "aria-hidden",
+                String(!isOpening)
+            );
+
+            if (isOpening) {
+                document.getElementById("aiChatInput").focus();
+            }
+        }
+
+        function addAIMessage(message, type) {
+
+            const messages = document.getElementById("aiChatMessages");
+
+            const div = document.createElement("div");
+
+            div.className =
+                "ai-message " +
+                (type === "user" ? "user-message" : "bot-message");
+
+            div.textContent = message;
+
+            messages.appendChild(div);
+
+            messages.scrollTop = messages.scrollHeight;
+
+            return div;
+        }
+
+        async function sendAIMessage() {
+
+            const input = document.getElementById("aiChatInput");
+
+            const button = document.getElementById("aiSendButton");
+
+            const message = input.value.trim();
+
+            if (!message || button.disabled) {
+                return;
+            }
+
+            addAIMessage(message, "user");
+
+            input.value = "";
+
+            button.disabled = true;
+
+            const loading = addAIMessage(
+                "🤔 Disha jii is thinking...",
+                "bot"
+            );
+
+            try {
+
+                const response = await fetch("/api/ai/chat", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    credentials: "same-origin",
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.message || "AI request failed"
+                    );
+
+                }
+
+                loading.textContent = data.reply;
+
+            } catch (error) {
+
+                loading.textContent =
+                    "⚠️ " + error.message;
+
+            } finally {
+
+                button.disabled = false;
+
+                input.focus();
+
+            }
+        }
+
+    </script>
+
+    <!-- ================= FLASH SALE JAVASCRIPT ================= -->
+    <script>
+
+        let flashSaleTimer = null;
+
+        async function loadFlashSales() {
+
+            const container = document.getElementById("flashSaleProducts");
+            const countdown = document.getElementById("flashCountdown");
+
+            try {
+
+                const response = await fetch("/api/flash-sales");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to load flash sales"
+                    );
+                }
+
+                const sales = data.flash_sales || [];
+
+                if (sales.length === 0) {
+
+                    container.textContent = "No active flash sales right now.";
+                    countdown.textContent = "No active sale";
+
+                    return;
+                }
+
+                container.replaceChildren();
+
+                sales.forEach(product => {
+
+                    const card = document.createElement("div");
+                    card.className = "flash-product-card";
+
+                    const image = document.createElement("img");
+
+                    image.src = product.image_url ||
+                        "/static/images/no-image.png";
+
+                    image.alt = product.name;
+
+                    image.onerror = function () {
+                        this.style.display = "none";
+                    };
+
+                    const discount = document.createElement("span");
+
+                    discount.className = "flash-discount";
+
+                    discount.textContent =
+                        `${product.discount_percentage}% OFF`;
+
+                    const name = document.createElement("h3");
+
+                    name.textContent = product.name;
+
+                    const price = document.createElement("span");
+
+                    price.className = "flash-price";
+
+                    price.textContent =
+                        `₹${Number(product.sale_price).toFixed(2)}`;
+
+                    const original = document.createElement("span");
+
+                    original.className = "flash-original";
+
+                    original.textContent =
+                        `₹${Number(product.original_price).toFixed(2)}`;
+
+                    const stock = document.createElement("p");
+
+                    stock.className = "flash-stock";
+
+                    stock.textContent =
+                        `${product.stock} items available`;
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.textContent = "View Product";
+
+                    button.addEventListener("click", function () {
+                        window.location.href =
+                            `/product/${encodeURIComponent(product.product_id)}`;
+                    });
+
+                    card.append(
+                        image,
+                        discount,
+                        name,
+                        price,
+                        original,
+                        stock,
+                        button
+                    );
+
+                    container.appendChild(card);
+
+                });
+
+                startFlashCountdown(sales);
+
+            } catch (error) {
+
+                console.error("Flash sale error:", error);
+
+                container.textContent =
+                    "Unable to load flash sale products.";
+
+                countdown.textContent = "Unavailable";
+
+            }
+        }
+
+        // ================= FLASH SALE COUNTDOWN =================
+
+        function startFlashCountdown(sales) {
+
+            if (flashSaleTimer) {
+                clearInterval(flashSaleTimer);
+            }
+
+            const countdown =
+                document.getElementById("flashCountdown");
+
+            const nearestEnd = Math.min(
+                ...sales.map(sale =>
+                    new Date(sale.end_time).getTime()
+                )
+            );
+
+            function updateCountdown() {
+
+                const remaining = nearestEnd - Date.now();
+
+                if (remaining <= 0) {
+
+                    countdown.textContent = "Sale ended";
+
+                    clearInterval(flashSaleTimer);
+
+                    loadFlashSales();
+
+                    return;
+                }
+
+                const hours = Math.floor(
+                    remaining / 3600000
+                );
+
+                const minutes = Math.floor(
+                    (remaining % 3600000) / 60000
+                );
+
+                const seconds = Math.floor(
+                    (remaining % 60000) / 1000
+                );
+
+                countdown.textContent =
+                    `${String(hours).padStart(2, "0")}:` +
+                    `${String(minutes).padStart(2, "0")}:` +
+                    `${String(seconds).padStart(2, "0")}`;
+            }
+
+            updateCountdown();
+
+            flashSaleTimer = setInterval(
+                updateCountdown,
+                1000
+            );
+        }
+
+        // ================= OPEN AI CHAT FROM ACCOUNT PAGE =================
+        document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("openAI") === "1") {
+                setTimeout(function () {
+                    toggleAIChat();
+                    const input = document.getElementById("aiChatInput");
+                    input.placeholder = "Ask AI: Find the best products for me...";
+                    // Remove parameter from address bar
+                    window.history.replaceState(
+                        {},
+                        document.title,
+                        window.location.pathname + "#shop"
+                    );
+                }, 500);
+            }
+        });
+
+        // Load Flash Sale products when page opens
+        document.addEventListener(
+            "DOMContentLoaded",
+            loadFlashSales
+        );
+
+    </script>
+
+</body>
+</html>

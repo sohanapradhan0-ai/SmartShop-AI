@@ -1,0 +1,1062 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | SmartShop AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            background:
+                radial-gradient(circle at 10% 15%, #45218a55, transparent 30%),
+                radial-gradient(circle at 90% 80%, #0755a955, transparent 30%),
+                #080b20;
+        }
+
+        .topbar {
+            min-height: 75px;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ffffff18;
+            background: #080b20cc;
+            backdrop-filter: blur(15px);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #b78aff, #53c8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .top-links a {
+            color: #cbd5f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .top-links a:hover { color: #a98aff; }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px 50px;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+
+        .page-heading small {
+            color: #a98aff;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            margin: 12px 0 8px;
+        }
+
+        .page-heading p {
+            color: #aab4d3;
+            margin: 0;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 350px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, #171d3de8, #10162fe8);
+            border: 1px solid #ffffff18;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px #0004;
+            backdrop-filter: blur(15px);
+        }
+
+        .cart-products { padding: 25px; }
+
+        .card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-heading h2 {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 18px 0;
+            border-bottom: 1px solid #ffffff15;
+        }
+
+        .cart-item:last-child { border-bottom: none; }
+
+        .cart-item img {
+            width: 105px;
+            height: 105px;
+            object-fit: contain;
+            padding: 8px;
+            border-radius: 14px;
+            background: #ffffff0c;
+        }
+
+        .cart-info { flex: 1; min-width: 0; }
+
+        .cart-info h3 {
+            font-size: 16px;
+            margin: 0 0 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .cart-info p {
+            color: #aeb9d8;
+            font-size: 13px;
+            margin: 6px 0;
+        }
+
+        .cart-info .variant-info { color: #c4aaff; }
+
+        .cart-info .item-subtotal {
+            color: #68e6b0;
+            font-weight: bold;
+        }
+
+        button, .action-link {
+            border: 0;
+            border-radius: 9px;
+            padding: 11px 16px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: .2s;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #8247e9, #246de9);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px #7545ff55;
+        }
+
+        .secondary-btn {
+            background: #ffffff12;
+            border: 1px solid #ffffff22;
+            color: #dce5ff;
+        }
+
+        .secondary-btn:hover { background: #ffffff22; }
+
+        .remove-btn {
+            background: #ff49651a;
+            border: 1px solid #ff647c55;
+            color: #ff8799;
+        }
+
+        .remove-btn:hover { background: #ff496535; }
+
+        .cart-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .coupon-panel, .price-summary {
+            padding: 23px;
+        }
+
+        .coupon-panel h3, .price-summary h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .hint {
+            color: #aab4d3;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .coupon-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .coupon-input-row input {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: 1px solid #ffffff25;
+            border-radius: 9px;
+            background: #080e25;
+            color: white;
+            outline: none;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .coupon-input-row input:focus {
+            border-color: #9875ff;
+        }
+
+        #couponMessage {
+            font-size: 13px;
+            margin: 12px 0 0;
+        }
+
+        .coupon-success { color: #68e6b0; }
+        .coupon-error { color: #ff8799; }
+
+        .applied-coupon {
+            display: none;
+            margin-top: 15px;
+            padding: 13px;
+            background: #16804c20;
+            border: 1px solid #68e6b055;
+            color: #8af0be;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .applied-coupon p { margin-bottom: 0; }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 16px 0;
+            font-size: 14px;
+            color: #bdc8e4;
+        }
+
+        .price-row strong { color: white; }
+
+        .discount-row, .discount-row strong {
+            color: #68e6b0;
+        }
+
+        .final-total {
+            border-top: 1px solid #ffffff20;
+            padding-top: 18px;
+            margin-top: 20px;
+            font-size: 18px;
+            color: white;
+        }
+
+        .final-total strong {
+            color: #8ac8ff;
+            font-size: 21px;
+        }
+
+        .savings-note {
+            margin-top: 15px;
+            padding: 11px;
+            border-radius: 9px;
+            background: #16804c20;
+            color: #68e6b0;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cart-actions button, .cart-actions a {
+            width: 100%;
+            text-align: center;
+        }
+
+        #cartMessage {
+            color: #ff8799;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        #checkoutPanel {
+            margin-top: 25px;
+            padding: 25px;
+        }
+
+        #checkoutPanel[hidden] { display: none; }
+
+        #checkoutPanel h2 {
+            margin: 0 0 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-field.full { grid-column: 1 / -1; }
+
+        .form-field label {
+            color: #dce5ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #ffffff25;
+            background: #080e25;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-color: #9875ff;
+        }
+
+        .form-field select option { background: #10162f; }
+
+        .form-field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .payment-note {
+            padding: 13px;
+            border-radius: 10px;
+            background: #b7791f20;
+            border: 1px solid #f3d59b55;
+            color: #f7d99d;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        #checkoutMessage {
+            color: #ff8799;
+            font-size: 13px;
+        }
+
+        .checkout-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .empty-cart {
+            padding: 45px 15px;
+            text-align: center;
+            color: #b7c4e3;
+        }
+
+        .empty-cart .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart h3 { color: white; }
+
+        .footer {
+            border-top: 1px solid #ffffff15;
+            text-align: center;
+            padding: 25px;
+            color: #7f8bac;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .topbar { justify-content: center; }
+
+            .cart-container {
+                margin: 25px auto;
+                padding: 0 13px 35px;
+            }
+
+            .cart-products, .coupon-panel,
+            .price-summary, #checkoutPanel {
+                padding: 17px;
+            }
+
+            .cart-sidebar { grid-template-columns: 1fr; }
+
+            .cart-item {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .cart-item img {
+                width: 85px;
+                height: 85px;
+            }
+
+            .cart-item > button {
+                margin-left: 102px;
+            }
+
+            .form-grid { grid-template-columns: 1fr; }
+            .form-field.full { grid-column: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">✦ SmartShop AI</div>
+
+    <nav class="top-links">
+        <a href="/">Home</a>
+        <a href="/account">My Account</a>
+        <a href="/orders">My Orders</a>
+    </nav>
+</header>
+
+<main class="cart-container">
+
+    <section class="page-heading">
+        <small>YOUR SHOPPING SPACE</small>
+        <h1>🛒 My Shopping Cart</h1>
+        <p>Review your products and complete your shopping securely.</p>
+    </section>
+
+    <div class="cart-layout">
+
+        <!-- CART PRODUCTS -->
+        <section class="glass-card cart-products">
+
+            <div class="card-heading">
+                <h2>Shopping Items</h2>
+                <button type="button" class="secondary-btn"
+                        onclick="loadCart()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="cartItems">
+                <p class="hint">Loading cart...</p>
+            </div>
+
+            <p id="cartMessage" role="status"></p>
+
+            <div class="cart-actions">
+                <a class="action-link secondary-btn" href="/">
+                    ← Continue Shopping
+                </a>
+
+                <button type="button" id="checkoutToggle"
+                        class="primary-btn"
+                        onclick="toggleCheckout()">
+                    Proceed to Checkout →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- CART SIDEBAR -->
+        <aside class="cart-sidebar">
+
+            <section class="glass-card coupon-panel">
+                <h3>🎁 Coupon Code</h3>
+                <p class="hint">
+                    Have a coupon? Apply it to save more on your order.
+                </p>
+
+                <div class="coupon-input-row">
+                    <input type="text" id="couponCode"
+                           placeholder="ENTER CODE"
+                           maxlength="50"
+                           autocomplete="off">
+
+                    <button type="button" id="applyCouponButton"
+                            class="primary-btn"
+                            onclick="applyCoupon()">
+                        Apply
+                    </button>
+
+                    <button type="button" id="removeCouponButton"
+                            class="remove-btn"
+                            onclick="removeCoupon()"
+                            style="display:none">
+                        Remove
+                    </button>
+                </div>
+
+                <p id="couponMessage" role="status"></p>
+
+                <div id="appliedCoupon" class="applied-coupon">
+                    <strong>✓ Coupon Applied!</strong>
+                    <p id="appliedCouponText"></p>
+                </div>
+            </section>
+
+            <section class="glass-card price-summary">
+                <h3>💳 Price Details</h3>
+
+                <div class="price-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotalAmount">₹0.00</strong>
+                </div>
+
+                <div class="price-row discount-row">
+                    <span>Coupon Discount</span>
+                    <strong id="discountAmount">- ₹0.00</strong>
+                </div>
+
+                <div class="price-row final-total">
+                    <span>Total Payable</span>
+                    <strong id="finalAmount">₹0.00</strong>
+                </div>
+
+                <div class="savings-note">
+                    ✨ Smart shopping. Better savings.
+                </div>
+            </section>
+
+        </aside>
+
+    </div>
+
+    <!-- CHECKOUT -->
+    <section id="checkoutPanel" class="glass-card" hidden>
+
+        <h2>📍 Delivery Details</h2>
+
+        <p class="hint">
+            Enter your delivery address to place your order.
+        </p>
+
+        <form id="checkoutForm">
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="full_name">Full Name *</label>
+                    <input id="full_name" name="full_name"
+                           type="text" minlength="2"
+                           maxlength="100" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Mobile Number *</label>
+                    <input id="phone" name="phone"
+                           type="tel" inputmode="numeric"
+                           maxlength="10"
+                           pattern="[0-9]{10}"
+                           placeholder="10-digit mobile number"
+                           required>
+                </div>
+
+                <div class="form-field full">
+                    <label for="address">House No. / Street / Area *</label>
+                    <textarea id="address" name="address"
+                              maxlength="500" required></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="city">City *</label>
+                    <input id="city" name="city"
+                           type="text" maxlength="100" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="state">State *</label>
+                    <input id="state" name="state"
+                           type="text" maxlength="100" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="pincode">PIN Code *</label>
+                    <input id="pincode" name="pincode"
+                           type="text" inputmode="numeric"
+                           maxlength="6" pattern="[0-9]{6}" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="payment_method">Payment Method *</label>
+                    <select id="payment_method"
+                            name="payment_method" required>
+                        <option value="COD">Cash on Delivery (COD)</option>
+                        <option value="UPI">UPI (demo selection)</option>
+                        <option value="CARD">Credit / Debit Card (demo selection)</option>
+                    </select>
+                </div>
+
+                <div class="form-field full">
+                    <div class="payment-note">
+                        Note: COD, UPI and Card are currently payment-method
+                        selections only. No online payment will be charged.
+                        A payment gateway must be integrated separately
+                        for real UPI/Card payments.
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="checkoutMessage" role="alert"></p>
+
+            <div class="checkout-buttons">
+                <button type="submit" id="placeOrderButton"
+                        class="primary-btn">
+                    Confirm & Place Order
+                </button>
+
+                <button type="button" class="secondary-btn"
+                        onclick="toggleCheckout()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 SmartShop AI | Intelligent Shopping Experience</p>
+</footer>
+
+<script>
+const money = value => "₹" + Number(value || 0).toFixed(2);
+
+let cartHasItems = false;
+let currentSubtotal = 0;
+let couponApplied = false;
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        },
+        credentials: "same-origin"
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch (_) {
+        throw new Error(
+            "Server se valid response nahi mila. Terminal error check karein."
+        );
+    }
+
+    if (response.status === 401) {
+        window.location.href = "/login";
+        throw new Error("Please login first");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || data.message || "Request failed");
+    }
+
+    return data;
+}
+
+// PRICE SUMMARY
+function updatePriceSummary(subtotal, discount) {
+    subtotal = Number(subtotal || 0);
+    discount = Number(discount || 0);
+
+    const total = Math.max(0, subtotal - discount);
+
+    document.getElementById("subtotalAmount").textContent =
+        money(subtotal);
+
+    document.getElementById("discountAmount").textContent =
+        "- " + money(discount);
+
+    document.getElementById("finalAmount").textContent =
+        money(total);
+}
+
+// COUPON SUMMARY
+async function loadCouponSummary() {
+    try {
+        const data = await api("/api/coupons/summary");
+
+        currentSubtotal = Number(data.subtotal || 0);
+
+        const discount = Number(data.discount || 0);
+
+        couponApplied = Boolean(data.coupon_code);
+
+        updatePriceSummary(currentSubtotal, discount);
+
+        const appliedBox = document.getElementById("appliedCoupon");
+        const removeButton = document.getElementById("removeCouponButton");
+        const couponInput = document.getElementById("couponCode");
+
+        if (couponApplied) {
+            appliedBox.style.display = "block";
+
+            document.getElementById("appliedCouponText").textContent =
+                data.coupon_code + " applied. You saved " + money(discount);
+
+            couponInput.value = data.coupon_code;
+            removeButton.style.display = "inline-block";
+        } else {
+            appliedBox.style.display = "none";
+            removeButton.style.display = "none";
+            couponInput.value = "";
+        }
+
+    } catch (error) {
+        document.getElementById("couponMessage").textContent = error.message;
+        document.getElementById("couponMessage").className = "coupon-error";
+    }
+}
+
+// APPLY COUPON
+async function applyCoupon() {
+    const input = document.getElementById("couponCode");
+    const message = document.getElementById("couponMessage");
+    const button = document.getElementById("applyCouponButton");
+
+    const code = input.value.trim().toUpperCase();
+
+    message.textContent = "";
+    message.className = "";
+
+    if (!code) {
+        message.textContent = "Please enter a coupon code.";
+        message.className = "coupon-error";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Applying...";
+
+    try {
+        const data = await api("/api/coupons/apply", {
+            method: "POST",
+            body: JSON.stringify({ code: code })
+        });
+
+        currentSubtotal = Number(data.subtotal || 0);
+        couponApplied = true;
+
+        updatePriceSummary(currentSubtotal, data.discount);
+
+        message.textContent =
+            data.message || "Coupon applied successfully!";
+
+        message.className = "coupon-success";
+
+        document.getElementById("appliedCoupon").style.display = "block";
+
+        document.getElementById("appliedCouponText").textContent =
+            code + " applied. You saved " + money(data.discount);
+
+        document.getElementById("removeCouponButton").style.display =
+            "inline-block";
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "coupon-error";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Apply";
+    }
+}
+
+// REMOVE COUPON
+async function removeCoupon() {
+    const message = document.getElementById("couponMessage");
+
+    try {
+        const data = await api("/api/coupons/remove", {
+            method: "POST"
+        });
+
+        couponApplied = false;
+
+        updatePriceSummary(
+            data.subtotal ?? currentSubtotal,
+            0
+        );
+
+        document.getElementById("appliedCoupon").style.display = "none";
+        document.getElementById("removeCouponButton").style.display = "none";
+        document.getElementById("couponCode").value = "";
+
+        message.textContent =
+            data.message || "Coupon removed successfully.";
+
+        message.className = "coupon-success";
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "coupon-error";
+    }
+}
+
+// LOAD CART
+async function loadCart() {
+    const container = document.getElementById("cartItems");
+    const message = document.getElementById("cartMessage");
+    const panel = document.getElementById("checkoutPanel");
+
+    container.textContent = "Loading cart...";
+    message.textContent = "";
+
+    try {
+        const data = await api("/api/cart");
+
+        container.replaceChildren();
+
+        cartHasItems = Boolean(data.items && data.items.length);
+
+        document.getElementById("checkoutToggle").disabled =
+            !cartHasItems;
+
+        if (!cartHasItems) {
+            const empty = document.createElement("div");
+            empty.className = "empty-cart";
+
+            const icon = document.createElement("div");
+            icon.className = "empty-icon";
+            icon.textContent = "🛒";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Your Cart is Empty";
+
+            const description = document.createElement("p");
+            description.textContent =
+                "Explore our store and add products you love.";
+
+            const shopLink = document.createElement("a");
+            shopLink.href = "/";
+            shopLink.className = "action-link primary-btn";
+            shopLink.textContent = "Start Shopping";
+
+            empty.append(icon, heading, description, shopLink);
+            container.appendChild(empty);
+
+            currentSubtotal = 0;
+            couponApplied = false;
+
+            updatePriceSummary(0, 0);
+            panel.hidden = true;
+
+            document.getElementById("appliedCoupon").style.display = "none";
+            document.getElementById("removeCouponButton").style.display = "none";
+
+            return;
+        }
+
+        data.items.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "cart-item";
+
+            const img = document.createElement("img");
+            img.src = item.image_url || "/static/images/no-image.png";
+            img.alt = item.name || "Product";
+
+            img.onerror = () => {
+                img.onerror = null;
+                img.style.display = "none";
+            };
+
+            const info = document.createElement("div");
+            info.className = "cart-info";
+
+            const name = document.createElement("h3");
+            name.textContent = item.name;
+
+            const variant = document.createElement("p");
+            variant.className = "variant-info";
+
+            variant.textContent =
+                item.variant_name && item.variant_value
+                    ? item.variant_name + ": " + item.variant_value
+                    : "";
+
+            const quantity = document.createElement("p");
+            quantity.textContent = "Quantity: " + item.quantity;
+
+            const price = document.createElement("p");
+            price.textContent = "Price: " + money(item.unit_price);
+
+            const subtotal = document.createElement("p");
+            subtotal.className = "item-subtotal";
+            subtotal.textContent = "Subtotal: " + money(item.subtotal);
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-btn";
+            remove.textContent = "✕ Remove";
+
+            remove.onclick = async () => {
+                remove.disabled = true;
+                remove.textContent = "Removing...";
+
+                try {
+                    let url = "/api/cart/" +
+                        encodeURIComponent(item.product_id);
+
+                    if (item.variant_id !== undefined &&
+                        item.variant_id !== null) {
+                        url += "?variant_id=" +
+                            encodeURIComponent(item.variant_id);
+                    }
+
+                    await api(url, { method: "DELETE" });
+                    await loadCart();
+
+                } catch (error) {
+                    message.textContent = error.message;
+                    remove.disabled = false;
+                    remove.textContent = "✕ Remove";
+                }
+            };
+
+            info.append(name, variant, quantity, price, subtotal);
+            row.append(img, info, remove);
+            container.appendChild(row);
+        });
+
+        currentSubtotal = Number(data.total || 0);
+
+        await loadCouponSummary();
+
+    } catch (error) {
+        container.textContent = "Cart load nahi ho paya.";
+        message.textContent = error.message;
+    }
+}
+
+// CHECKOUT PANEL
+function toggleCheckout() {
+    if (!cartHasItems) return;
+
+    const panel = document.getElementById("checkoutPanel");
+
+    panel.hidden = !panel.hidden;
+
+    if (!panel.hidden) {
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+// PLACE ORDER
+document.getElementById("checkoutForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("checkoutMessage");
+    const button = document.getElementById("placeOrderButton");
+
+    message.textContent = "";
+
+    if (!this.reportValidity()) return;
+
+    const payload = {
+        full_name: document.getElementById("full_name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        state: document.getElementById("state").value.trim(),
+        pincode: document.getElementById("pincode").value.trim(),
+        payment_method: document.getElementById("payment_method").value
+    };
+
+    button.disabled = true;
+    button.textContent = "Placing Order...";
+
+    try {
+        const result = await api("/api/checkout", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+
+        if (result.redirect) {
+            window.location.href = result.redirect;
+        } else if (result.order_id) {
+            window.location.href = "/order-success/" + result.order_id;
+        } else {
+            window.location.href = "/orders";
+        }
+
+    } catch (error) {
+        message.textContent = error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Confirm & Place Order";
+    }
+});
+
+// INITIALIZE
+loadCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartShop AI - Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #080b20;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #6535ef;
+            filter: blur(180px);
+            opacity: .35;
+            top: -250px;
+            left: -150px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #1267f5;
+            filter: blur(180px);
+            opacity: .25;
+            bottom: -200px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .page {
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+
+        .header {
+            width: min(1250px, 92%);
+            margin: auto;
+            padding: 28px 0;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .brand span {
+            color: #9d85ff;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #895cff, #2376ff);
+            border-radius: 12px;
+            margin-right: 7px;
+        }
+
+        .tagline {
+            color: #9ca8ca;
+            font-size: 12px;
+            margin-left: 48px;
+            margin-top: -3px;
+        }
+
+        /* Main layout */
+
+        .main {
+            flex: 1;
+            width: min(1250px, 92%);
+            margin: auto;
+            padding: 25px 0 60px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        /* Left section */
+
+        .hero {
+            padding: 25px 10px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border: 1px solid rgba(157,133,255,.35);
+            background: rgba(112,82,255,.12);
+            border-radius: 30px;
+            color: #c4b6ff;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            max-width: 590px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #a78bfa, #54a8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: #a4aecb;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-top: 22px;
+            max-width: 480px;
+        }
+
+        /* AI illustration */
+
+        .ai-scene {
+            height: 260px;
+            max-width: 470px;
+            margin-top: 35px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(142,119,255,.28);
+            border-radius: 50%;
+            animation: rotate 18s linear infinite;
+        }
+
+        .orbit.two {
+            width: 205px;
+            height: 205px;
+            border-style: dashed;
+            animation-direction: reverse;
+        }
+
+        .robot {
+            width: 145px;
+            height: 145px;
+            border-radius: 38px;
+            background: linear-gradient(145deg, #8c5cff, #2465f5);
+            box-shadow: 0 0 65px rgba(108,83,255,.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 75px;
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .floating-item {
+            position: absolute;
+            padding: 12px 16px;
+            border-radius: 15px;
+            background: rgba(255,255,255,.09);
+            border: 1px solid rgba(255,255,255,.15);
+            backdrop-filter: blur(12px);
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .item-one {
+            left: 25px;
+            top: 35px;
+        }
+
+        .item-two {
+            right: 20px;
+            top: 65px;
+            animation-delay: .6s;
+        }
+
+        .item-three {
+            left: 70px;
+            bottom: 10px;
+            animation-delay: 1s;
+        }
+
+        .item-four {
+            right: 65px;
+            bottom: 5px;
+            animation-delay: 1.4s;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .feature {
+            color: #b8c2df;
+            font-size: 13px;
+        }
+
+        .feature span {
+            color: #9d85ff;
+            margin-right: 5px;
+        }
+
+        /* Login card */
+
+        .login-card {
+            width: 100%;
+            max-width: 455px;
+            justify-self: end;
+            padding: 42px;
+            background: rgba(20,25,55,.78);
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 25px;
+            backdrop-filter: blur(22px);
+            box-shadow: 0 25px 80px rgba(0,0,0,.35);
+        }
+
+        .card-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 17px;
+            background: linear-gradient(135deg,#8759ff,#2874ff);
+            font-size: 27px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 25px rgba(103,83,255,.3);
+        }
+
+        .login-card h2 {
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #a4aecb;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .login-form label {
+            display: block;
+            color: #dce2f6;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 21px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 15px 16px;
+            background: rgba(255,255,255,.055);
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 12px;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            transition: .25s;
+        }
+
+        .login-form input::placeholder {
+            color: #7783a8;
+        }
+
+        .login-form input:focus {
+            border-color: #9675ff;
+            background: rgba(255,255,255,.09);
+            box-shadow: 0 0 0 3px rgba(142,104,255,.13);
+        }
+
+        .password-input {
+            padding-right: 75px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #a99aff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg,#895bff,#347aff);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(103,83,255,.25);
+            transition: .25s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(103,83,255,.4);
+        }
+
+        .login-button:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .register-text {
+            color: #a4aecb;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        a {
+            color: #a995ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #7681a4;
+            font-size: 11px;
+            margin: 23px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            background: rgba(255,255,255,.12);
+            flex: 1;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            color: #9ba6c8;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7883a5;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+            .main {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-top: 15px;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero h1,
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .ai-scene {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-features {
+                justify-content: center;
+            }
+
+            .login-card {
+                justify-self: center;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .header {
+                padding: 20px 0;
+            }
+
+            .brand {
+                font-size: 23px;
+            }
+
+            .main {
+                width: 92%;
+                padding-bottom: 30px;
+            }
+
+            .hero {
+                padding: 10px 0;
+            }
+
+            .hero h1 {
+                font-size: 37px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .ai-scene {
+                height: 200px;
+                transform: scale(.85);
+                margin-top: 10px;
+                margin-bottom: -10px;
+            }
+
+            .login-card {
+                padding: 29px 23px;
+            }
+
+            .login-card h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="header">
+        <div class="brand">
+            <span class="brand-icon">🛒</span>
+            SmartShop <span>AI</span>
+        </div>
+        <div class="tagline">SMART SHOPPING · BETTER CHOICES</div>
+    </header>
+
+    <main class="main">
+
+        <!-- Left AI Branding Section -->
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                ✨ AI POWERED SHOPPING EXPERIENCE
+            </div>
+
+            <h1>
+                Shop Smarter.<br>
+                Live <span>Better.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover products, get intelligent recommendations
+                and enjoy a smarter shopping experience with
+                your personal AI shopping assistant.
+            </p>
+
+            <div class="ai-scene">
+
+                <div class="orbit"></div>
+                <div class="orbit two"></div>
+
+                <div class="robot">🤖</div>
+
+                <div class="floating-item item-one">🛍️</div>
+                <div class="floating-item item-two">🎧</div>
+                <div class="floating-item item-three">⌚</div>
+                <div class="floating-item item-four">✨</div>
+
+            </div>
+
+            <div class="hero-features">
+                <div class="feature"><span>✦</span> AI Recommendations</div>
+                <div class="feature"><span>✦</span> Smart Shopping</div>
+                <div class="feature"><span>✦</span> Personalized Experience</div>
+            </div>
+
+        </section>
+
+        <!-- Login Form -->
+
+        <section class="login-card">
+
+            <div class="card-icon">🔐</div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Sign in to continue your smarter shopping journey.
+            </p>
+
+            <form class="login-form" id="loginForm">
+
+                <label for="email">Email Address</label>
+
+                <div class="input-group">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <label for="password">Password</label>
+
+                <div class="input-group">
+                    <input
+                        class="password-input"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        class="toggle-password"
+                        type="button"
+                        id="togglePassword"
+                    >
+                        SHOW
+                    </button>
+                </div>
+
+                <button
+                    class="login-button"
+                    id="loginButton"
+                    type="submit"
+                >
+                    Sign In Securely →
+                </button>
+
+                <p class="message" id="message"
+                   role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="divider">NEW TO SMARTSHOP AI?</div>
+
+            <p class="register-text">
+                Don't have an account?
+                <a href="/register">Create Account</a>
+            </p>
+
+            <a class="home-link" href="/">
+                ← Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 SmartShop AI. Smart Shopping Starts Here.
+    </footer>
+
+</div>
+
+<script>
+
+    // Show / Hide Password
+
+    document.getElementById("togglePassword").addEventListener(
+        "click",
+        function() {
+
+            const password = document.getElementById("password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                this.textContent = "HIDE";
+            } else {
+                password.type = "password";
+                this.textContent = "SHOW";
+            }
+
+        }
+    );
+
+    // Existing Flask Login API
+
+    document.getElementById("loginForm").addEventListener(
+        "submit",
+        async function(e) {
+
+            e.preventDefault();
+
+            const message = document.getElementById("message");
+            const button = document.getElementById("loginButton");
+
+            message.textContent = "";
+            message.style.color = "#ff7777";
+
+            button.disabled = true;
+            button.textContent = "Authenticating...";
+
+            try {
+
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: document.getElementById("email").value.trim(),
+                        password: document.getElementById("password").value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+
+                    button.textContent = "Login Successful ✓";
+                    message.style.color = "#7fffb0";
+                    message.textContent = "Welcome back! Redirecting...";
+
+                    window.location.href = data.redirect || "/";
+
+                } else {
+
+                    message.textContent =
+                        data.error || data.message ||
+                        "Login failed. Please check your email and password.";
+
+                    button.disabled = false;
+                    button.textContent = "Sign In Securely →";
+
+                }
+
+            } catch (error) {
+
+                message.textContent =
+                    "Server connection failed. Please check your Flask server.";
+
+                button.disabled = false;
+                button.textContent = "Sign In Securely →";
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

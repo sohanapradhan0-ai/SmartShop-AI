@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | SmartShop AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #17213b;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #14244a;
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+        }
+
+        .success-card {
+            max-width: 680px;
+            margin: 45px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px rgba(20,36,74,.08);
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e6f7ed;
+            color: #168344;
+            font-size: 36px;
+            margin: 0 auto 15px;
+        }
+
+        h2, .center {
+            text-align: center;
+        }
+
+        .detail {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f5;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: inline-block;
+            min-width: 155px;
+        }
+
+        .price-box {
+            background: #f8faff;
+            border: 1px solid #e5eaf3;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .discount {
+            color: #168344;
+            font-weight: bold;
+        }
+
+        .final-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #14244a;
+            padding-top: 14px;
+        }
+
+        .coupon-badge {
+            display: inline-block;
+            background: #e6f7ed;
+            color: #168344;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            color: white;
+            background: #14244a;
+        }
+
+        .actions a.primary {
+            background: #ec087d;
+        }
+
+        .note {
+            background: #fff7e6;
+            border: 1px solid #f3d59b;
+            border-radius: 7px;
+            padding: 12px;
+            margin-top: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media(max-width:600px) {
+            .success-card {
+                margin: 18px;
+                padding: 20px;
+            }
+
+            .detail strong {
+                display: block;
+            }
+
+            .price-row {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartShop AI</h1>
+    <p>Order Confirmation</p>
+</header>
+
+<main class="success-card">
+
+    <div class="success-icon">✓</div>
+
+    <h2>Order Placed Successfully!</h2>
+
+    <p class="center">
+        Thank you for shopping with SmartShop AI.
+    </p>
+
+    <div class="detail">
+        <strong>Order ID:</strong>
+        #{{ order.id }}
+    </div>
+
+    <div class="detail">
+        <strong>Order Status:</strong>
+        {{ order.status or "Pending" }}
+    </div>
+
+    <div class="detail">
+        <strong>Payment Method:</strong>
+
+        {% if order.payment_method == "COD" %}
+            Cash on Delivery
+        {% elif order.payment_method == "UPI" %}
+            UPI (not paid online)
+        {% elif order.payment_method == "CARD" %}
+            Credit / Debit Card (not paid online)
+        {% else %}
+            {{ order.payment_method or "Not specified" }}
+        {% endif %}
+    </div>
+
+    <div class="detail">
+        <strong>Receiver:</strong>
+        {{ order.delivery_name }}
+    </div>
+
+    <div class="detail">
+        <strong>Mobile:</strong>
+        {{ order.delivery_phone }}
+    </div>
+
+    <div class="detail">
+        <strong>Delivery Address:</strong>
+        {{ order.delivery_address }}
+    </div>
+
+    <div class="price-box">
+
+        <h3>Payment Summary</h3>
+
+        <div class="price-row">
+            <span>Original Amount</span>
+            <strong>
+                ₹{{ "%.2f"|format(order.subtotal if order.subtotal is defined and order.subtotal is not none else order.total) }}
+            </strong>
+        </div>
+
+        {% if order.coupon_code %}
+        <div class="price-row">
+            <span>Coupon Applied</span>
+            <span class="coupon-badge">
+                {{ order.coupon_code }}
+            </span>
+        </div>
+        {% endif %}
+
+        <div class="price-row">
+            <span>Discount</span>
+            <strong class="discount">
+                - ₹{{ "%.2f"|format(order.discount_amount if order.discount_amount is defined and order.discount_amount is not none else 0) }}
+            </strong>
+        </div>
+
+        <div class="price-row final-total">
+            <span>Final Amount</span>
+            <span>
+                ₹{{ "%.2f"|format(order.total) }}
+            </span>
+        </div>
+
+    </div>
+
+    <div class="note">
+        UPI/Card abhi selected payment methods hain.
+        Real online payment abhi process nahi hua hai.
+    </div>
+
+    <div class="actions">
+        <a class="primary" href="/orders">View My Orders</a>
+        <a href="/">Continue Shopping</a>
+    </div>
+
+</main>
+
+</body>
+</html>

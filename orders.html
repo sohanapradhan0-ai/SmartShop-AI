@@ -1,0 +1,1081 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | SmartShop AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #eef0ff;
+    background:
+        radial-gradient(ellipse at 10% 10%, #38216d 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 80%, #142f68 0%, transparent 35%),
+        #080b20;
+}
+
+header {
+    padding: 25px 20px;
+    text-align: center;
+    background: rgba(15, 20, 48, .85);
+    border-bottom: 1px solid rgba(151, 120, 255, .25);
+    box-shadow: 0 8px 30px #0003;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: .5px;
+    background: linear-gradient(90deg, #fff, #bba4ff, #65c9ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+header p {
+    margin: 7px 0 0;
+    color: #a9b2d8;
+}
+
+.orders-page {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 28px;
+    border: 1px solid rgba(155, 135, 255, .2);
+    border-radius: 22px;
+    background: rgba(18, 23, 53, .88);
+    box-shadow: 0 20px 60px #0005;
+    backdrop-filter: blur(15px);
+}
+
+.orders-page > h2 {
+    font-size: 29px;
+    margin: 0 0 20px;
+    color: #fff;
+}
+
+#ordersMessage {
+    color: #b8c1e8;
+    margin: 18px 0;
+}
+
+.order-card {
+    position: relative;
+    padding: 23px;
+    margin: 20px 0;
+    border: 1px solid rgba(145, 125, 255, .22);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #1b2149, #121831);
+    box-shadow: 0 10px 30px #0003;
+    transition: transform .25s, border-color .25s;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    border-color: #8965ff;
+}
+
+.order-card h3 {
+    margin-top: 0;
+    color: #c7b4ff;
+    font-size: 21px;
+}
+
+.order-info {
+    color: #c4cbe5;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #493b20;
+    color: #ffd77b;
+    border: 1px solid #80632d;
+}
+
+.status.cancelled,
+.status.rejected {
+    background: #49232e;
+    color: #ff9eaa;
+    border-color: #883d51;
+}
+
+.status.delivered,
+.status.completed,
+.status.refunded {
+    background: #173d36;
+    color: #7af0c1;
+    border-color: #26745c;
+}
+
+.status.shipped,
+.status.approved,
+.status.processing {
+    background: #1d315c;
+    color: #8bc5ff;
+    border-color: #385b9a;
+}
+
+.cancel-btn,
+.return-btn,
+.submit-return-btn,
+.cancel-return-btn,
+.invoice-btn {
+    display: inline-block;
+    margin-top: 12px;
+    margin-right: 8px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.cancel-btn,
+.cancel-return-btn {
+    background: linear-gradient(135deg, #e04461, #a91f48);
+}
+
+.return-btn {
+    background: linear-gradient(135deg, #8754f5, #6137c8);
+}
+
+.submit-return-btn {
+    background: linear-gradient(135deg, #16a878, #087c60);
+}
+
+.invoice-btn {
+    background: linear-gradient(135deg, #2874f0, #7048e8);
+}
+
+.cancel-btn:hover,
+.cancel-return-btn:hover,
+.return-btn:hover,
+.submit-return-btn:hover,
+.invoice-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.cancelled-message {
+    margin-top: 12px;
+    color: #ff9eaa;
+    font-weight: bold;
+}
+
+.orders-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.orders-links a {
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2874f0, #7048e8);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.orders-links a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px #7048e855;
+}
+
+.success-message {
+    color: #76e8b8 !important;
+    font-weight: bold;
+}
+
+.error-message {
+    color: #ff899b !important;
+    font-weight: bold;
+}
+
+.return-form {
+    display: none;
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid #7955ce;
+    border-radius: 13px;
+    background: rgba(83, 52, 145, .18);
+}
+
+.return-form h4,
+.return-details h4 {
+    margin-top: 0;
+    color: #c7adff;
+}
+
+.return-form label {
+    display: block;
+    margin: 13px 0 7px;
+    font-weight: 600;
+    color: #e3dcff;
+}
+
+.return-form select,
+.return-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #514b83;
+    border-radius: 9px;
+    background: #111832;
+    color: white;
+    font-size: 14px;
+}
+
+.return-form select:focus,
+.return-form textarea:focus {
+    outline: none;
+    border-color: #9b78ff;
+}
+
+.return-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.return-details {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid #3e568b;
+    border-radius: 12px;
+    background: rgba(34, 62, 112, .2);
+}
+
+.return-details p {
+    margin: 9px 0;
+    color: #cbd5f4;
+}
+
+.return-message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.small-note {
+    color: #a7b0d0;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.price-breakdown {
+    margin-top: 18px;
+    padding: 18px;
+    background: rgba(9, 15, 37, .65);
+    border: 1px solid #333d6b;
+    border-radius: 13px;
+}
+
+.price-breakdown h4 {
+    margin-top: 0;
+    color: #bba4ff;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0;
+    color: #c8cee7;
+}
+
+.discount-row {
+    color: #71e6ad;
+}
+
+.final-row {
+    padding-top: 13px;
+    border-top: 1px solid #41496e;
+    font-size: 19px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.delivery-box {
+    margin-top: 17px;
+    padding: 18px;
+    background: rgba(34, 70, 130, .2);
+    border: 1px solid #354f83;
+    border-radius: 12px;
+}
+
+.delivery-box h4 {
+    margin-top: 0;
+    color: #91c8ff;
+}
+
+.delivery-box p {
+    color: #cbd5f4;
+    line-height: 1.5;
+}
+
+@media(max-width: 650px) {
+    .orders-page {
+        margin: 15px;
+        padding: 17px;
+    }
+
+    .orders-page > h2 {
+        font-size: 23px;
+    }
+
+    .order-card {
+        padding: 16px;
+    }
+
+    .orders-links {
+        flex-direction: column;
+    }
+
+    .orders-links a {
+        text-align: center;
+    }
+
+    .price-row {
+        font-size: 13px;
+    }
+
+    .final-row {
+        font-size: 16px;
+    }
+
+    .cancel-btn,
+    .return-btn,
+    .submit-return-btn,
+    .cancel-return-btn,
+    .invoice-btn {
+        margin-right: 5px;
+        padding: 10px 12px;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #invoicePrintArea,
+    #invoicePrintArea * {
+        visibility: visible;
+    }
+
+    #invoicePrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+        background: white;
+        color: black;
+    }
+
+    #invoicePrintArea h1,
+    #invoicePrintArea h2,
+    #invoicePrintArea p,
+    #invoicePrintArea strong,
+    #invoicePrintArea span {
+        color: black !important;
+    }
+
+    #invoicePrintArea .price-breakdown {
+        background: white;
+        color: black;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+        
+    </style>
+</head>
+
+<body>
+
+<header class="no-print">
+    <h1>SmartShop AI</h1>
+    <p>My Orders</p>
+</header>
+
+<main>
+    <section class="orders-page">
+
+        <h2 class="no-print">My Orders</h2>
+
+        <p id="ordersMessage" class="no-print">
+            Loading your orders...
+        </p>
+
+        <div id="ordersList" class="no-print"></div>
+
+        <div class="orders-links no-print">
+            <a href="/">Home / Shop</a>
+            <a href="/account">My Account</a>
+            <a href="/cart">My Cart</a>
+        </div>
+
+    </section>
+</main>
+
+<div id="invoicePrintArea" style="display:none"></div>
+
+<script>
+
+const money = value => "₹" + Number(value || 0).toFixed(2);
+
+let customerReturns = [];
+
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+
+    if (text !== undefined) element.textContent = text;
+
+    return element;
+}
+
+function createStatusBadge(value) {
+    const statusValue = String(value || "Pending").trim();
+
+    const badge = createElement("span", "status", statusValue);
+
+    const normalized = statusValue.toLowerCase();
+
+    if ([
+        "cancelled", "rejected",
+        "delivered", "completed", "refunded",
+        "shipped", "approved", "processing"
+    ].includes(normalized)) {
+        badge.classList.add(normalized);
+    }
+
+    return badge;
+}
+
+// CANCEL ORDER
+
+async function cancelOrder(orderId, button) {
+    if (!confirm(
+        "Are you sure you want to cancel Order #" + orderId + "?"
+    )) return;
+
+    button.disabled = true;
+    button.textContent = "Cancelling...";
+
+    const message = document.getElementById("ordersMessage");
+
+    try {
+        const response = await fetch(
+            `/api/orders/${orderId}/cancel`,
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {"Content-Type": "application/json"}
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "/";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(data.error || "Order cancel nahi ho paya.");
+        }
+
+        message.textContent = "Order #" + orderId + " cancelled successfully!";
+        message.className = "success-message";
+
+        await loadOrders();
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "error-message";
+        button.disabled = false;
+        button.textContent = "Cancel Order";
+    }
+}
+
+// LOAD RETURNS
+
+async function loadReturns() {
+    const response = await fetch("/api/returns", {
+        credentials: "same-origin"
+    });
+
+    const data = await response.json();
+
+    if (response.status === 401) {
+        window.location.href = "/";
+        return;
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || "Return requests load nahi hue.");
+    }
+
+    customerReturns = Array.isArray(data) ? data : [];
+}
+
+// RETURN FORM
+
+function showReturnForm(orderId) {
+    const form = document.getElementById("return-form-" + orderId);
+
+    if (form) {
+        form.style.display =
+            form.style.display === "block" ? "none" : "block";
+    }
+}
+
+async function submitReturn(orderId, button) {
+    const reasonElement = document.getElementById(
+        "return-reason-" + orderId
+    );
+
+    const descriptionElement = document.getElementById(
+        "return-description-" + orderId
+    );
+
+    const message = document.getElementById(
+        "return-message-" + orderId
+    );
+
+    const reason = reasonElement.value;
+    const description = descriptionElement.value.trim();
+
+    if (!reason) {
+        message.textContent = "Please select a return reason.";
+        message.className = "return-message error-message";
+        return;
+    }
+
+    if (reason === "Other" && !description) {
+        message.textContent = "Please explain your reason.";
+        message.className = "return-message error-message";
+        return;
+    }
+
+    if (!confirm("Submit return request for Order #" + orderId + "?")) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const response = await fetch(
+            `/api/orders/${orderId}/return`,
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({reason, description})
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "/";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(data.error || "Return request submit nahi hui.");
+        }
+
+        message.textContent =
+            data.message || "Return request submitted successfully!";
+
+        message.className = "return-message success-message";
+
+        await loadOrders();
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "return-message error-message";
+        button.disabled = false;
+        button.textContent = "Submit Return Request";
+    }
+}
+
+// CANCEL RETURN
+
+async function cancelReturn(returnId, button) {
+    if (!confirm("Cancel this return request?")) return;
+
+    button.disabled = true;
+    button.textContent = "Cancelling...";
+
+    const message = document.getElementById("ordersMessage");
+
+    try {
+        const response = await fetch(
+            `/api/returns/${returnId}/cancel`,
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {"Content-Type": "application/json"}
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "/";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(data.error || "Return request cancel nahi hui.");
+        }
+
+        message.textContent =
+            data.message || "Return request cancelled successfully!";
+
+        message.className = "success-message";
+
+        await loadOrders();
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "error-message";
+        button.disabled = false;
+        button.textContent = "Cancel Return Request";
+    }
+}
+
+// CREATE RETURN FORM
+
+function createReturnForm(orderId) {
+    const form = createElement("div", "return-form");
+    form.id = "return-form-" + orderId;
+
+    const heading = createElement("h4", "", "Return Product");
+
+    const reasonLabel = createElement("label", "", "Select Return Reason");
+    reasonLabel.htmlFor = "return-reason-" + orderId;
+
+    const reasonSelect = createElement("select");
+    reasonSelect.id = "return-reason-" + orderId;
+
+    const defaultOption = createElement("option", "", "-- Select Reason --");
+    defaultOption.value = "";
+    reasonSelect.appendChild(defaultOption);
+
+    [
+        "Damaged Product",
+        "Wrong Product",
+        "Defective Product",
+        "Product Not as Described",
+        "Other"
+    ].forEach(reason => {
+        const option = createElement("option", "", reason);
+        option.value = reason;
+        reasonSelect.appendChild(option);
+    });
+
+    const descriptionLabel = createElement("label", "", "Description");
+    descriptionLabel.htmlFor = "return-description-" + orderId;
+
+    const description = createElement("textarea");
+    description.id = "return-description-" + orderId;
+    description.placeholder =
+        "Explain your return reason (optional except for Other)...";
+
+    const message = createElement("p", "return-message");
+    message.id = "return-message-" + orderId;
+
+    const submitButton = createElement(
+        "button", "submit-return-btn", "Submit Return Request"
+    );
+
+    submitButton.type = "button";
+    submitButton.addEventListener("click", () => {
+        submitReturn(orderId, submitButton);
+    });
+
+    form.append(
+        heading,
+        reasonLabel,
+        reasonSelect,
+        descriptionLabel,
+        description,
+        message,
+        submitButton
+    );
+
+    return form;
+}
+
+// RETURN DETAILS
+
+function createReturnDetails(returnRequest) {
+    const box = createElement("div", "return-details");
+
+    const heading = createElement("h4", "", "Return & Refund Details");
+
+    const reason = createElement(
+        "p", "", "Reason: " + (returnRequest.reason || "Not available")
+    );
+
+    const description = createElement(
+        "p", "", "Description: " +
+        (returnRequest.description || "Not provided")
+    );
+
+    const returnStatus = createElement("p", "order-info", "Return Status: ");
+    returnStatus.appendChild(createStatusBadge(returnRequest.status));
+
+    const refundStatus = createElement("p", "order-info", "Refund Status: ");
+    refundStatus.appendChild(createStatusBadge(returnRequest.refund_status));
+
+    box.append(heading, reason, description, returnStatus, refundStatus);
+
+    if (returnRequest.admin_note) {
+        box.appendChild(createElement(
+            "p", "", "Admin Note: " + returnRequest.admin_note
+        ));
+    }
+
+    if (returnRequest.created_at) {
+        box.appendChild(createElement(
+            "p", "small-note",
+            "Request Date: " +
+            new Date(returnRequest.created_at).toLocaleString()
+        ));
+    }
+
+    if (String(returnRequest.status || "").toLowerCase() === "pending") {
+        const cancelButton = createElement(
+            "button", "cancel-return-btn", "Cancel Return Request"
+        );
+
+        cancelButton.type = "button";
+        cancelButton.addEventListener("click", () => {
+            cancelReturn(returnRequest.id, cancelButton);
+        });
+
+        box.appendChild(cancelButton);
+    }
+
+    return box;
+}
+
+// PRICE BREAKDOWN
+
+function createPriceBreakdown(order) {
+    const box = createElement("div", "price-breakdown");
+
+    box.appendChild(createElement("h4", "", "Payment Summary"));
+
+    const original = Number(order.subtotal || 0);
+    const flashDiscount = Number(order.flash_sale_discount || 0);
+    const totalDiscount = Number(order.discount_amount || 0);
+
+    // discount_amount stores combined flash-sale + coupon discount.
+    const couponDiscount = Math.max(0, totalDiscount - flashDiscount);
+
+    const addRow = (label, value, className = "") => {
+        const row = createElement("div", "price-row " + className);
+        row.appendChild(createElement("span", "", label));
+        row.appendChild(createElement("strong", "", value));
+        box.appendChild(row);
+    };
+
+    addRow("Original Subtotal", money(original));
+
+    if (flashDiscount > 0) {
+        addRow("Flash Sale Discount", "-" + money(flashDiscount), "discount-row");
+    }
+
+    if (couponDiscount > 0) {
+        addRow(
+            "Coupon Discount" +
+            (order.coupon_code ? " (" + order.coupon_code + ")" : ""),
+            "-" + money(couponDiscount),
+            "discount-row"
+        );
+    }
+
+    addRow("Total Savings", "-" + money(totalDiscount), "discount-row");
+    addRow("Final Total", money(order.total), "final-row");
+
+    return box;
+}
+
+// DELIVERY DETAILS
+
+function createDeliveryDetails(order) {
+    const box = createElement("div", "delivery-box");
+
+    box.appendChild(createElement("h4", "", "Delivery & Payment Details"));
+
+    box.appendChild(createElement(
+        "p", "order-info",
+        "Name: " + (order.delivery_name || "Not available")
+    ));
+
+    box.appendChild(createElement(
+        "p", "order-info",
+        "Phone: " + (order.delivery_phone || "Not available")
+    ));
+
+    box.appendChild(createElement(
+        "p", "order-info",
+        "Address: " + (order.delivery_address || "Not available")
+    ));
+
+    box.appendChild(createElement(
+        "p", "order-info",
+        "Payment Method: " + (order.payment_method || "Not available")
+    ));
+
+    return box;
+}
+
+// INVOICE DOWNLOAD
+
+function downloadInvoice(order) {
+    const area = document.getElementById("invoicePrintArea");
+    area.replaceChildren();
+
+    const invoice = createElement("div");
+
+    invoice.appendChild(createElement("h1", "", "SmartShop AI"));
+    invoice.appendChild(createElement("h2", "", "Order Invoice"));
+
+    invoice.appendChild(createElement(
+        "p", "", "Order ID: #" + order.id
+    ));
+
+    invoice.appendChild(createElement(
+        "p", "", "Order Date: " +
+        (order.created_at
+            ? new Date(order.created_at).toLocaleString()
+            : "Not available")
+    ));
+
+    invoice.appendChild(createElement(
+        "p", "", "Customer: " + (order.delivery_name || "Not available")
+    ));
+
+    invoice.appendChild(createElement(
+        "p", "", "Phone: " + (order.delivery_phone || "Not available")
+    ));
+
+    invoice.appendChild(createElement(
+        "p", "", "Delivery Address: " +
+        (order.delivery_address || "Not available")
+    ));
+
+    invoice.appendChild(createElement(
+        "p", "", "Payment Method: " +
+        (order.payment_method || "Not available")
+    ));
+
+    invoice.appendChild(createPriceBreakdown(order));
+
+    invoice.appendChild(createElement(
+        "p", "", "Order Status: " + (order.status || "Placed")
+    ));
+
+    area.appendChild(invoice);
+
+    area.style.display = "block";
+
+    window.print();
+
+    area.style.display = "none";
+}
+
+// LOAD ORDERS
+
+async function loadOrders() {
+    const list = document.getElementById("ordersList");
+    const message = document.getElementById("ordersMessage");
+
+    list.replaceChildren();
+
+    try {
+        const response = await fetch("/api/orders", {
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "/";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(data.error || "Orders load nahi hue.");
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+            message.textContent = "Abhi tak koi order nahi hai.";
+            message.className = "";
+            return;
+        }
+
+        await loadReturns();
+
+        message.textContent = "Aapke orders:";
+        message.className = "";
+
+        data.forEach(order => {
+            const card = createElement("div", "order-card");
+
+            const heading = createElement("h3", "", "Order #" + order.id);
+
+            const total = createElement(
+                "p", "order-info", "Total: " + money(order.total)
+            );
+
+            const status = createElement("p", "order-info", "Status: ");
+            const normalizedStatus = String(order.status || "Pending")
+                .trim().toLowerCase();
+
+            status.appendChild(createStatusBadge(order.status));
+
+            const date = createElement(
+                "p", "order-info",
+                "Date: " + (
+                    order.created_at
+                        ? new Date(order.created_at).toLocaleString()
+                        : "Not available"
+                )
+            );
+
+            card.append(heading, total, status, date);
+
+            // Discount breakdown
+            card.appendChild(createPriceBreakdown(order));
+
+            // Delivery details
+            card.appendChild(createDeliveryDetails(order));
+
+            // Track order
+            const trackButton = createElement("a", "", "Track Order");
+            trackButton.href = `/order-tracking/${order.id}`;
+            trackButton.style.display = "inline-block";
+            trackButton.style.marginTop = "12px";
+            trackButton.style.marginRight = "10px";
+            trackButton.style.padding = "10px 17px";
+            trackButton.style.background = "#14244a";
+            trackButton.style.color = "white";
+            trackButton.style.textDecoration = "none";
+            trackButton.style.borderRadius = "7px";
+
+            card.appendChild(trackButton);
+
+            // Invoice
+            const invoiceButton = createElement(
+                "button", "invoice-btn", "Download Invoice"
+            );
+
+            invoiceButton.type = "button";
+            invoiceButton.addEventListener("click", () => {
+                downloadInvoice(order);
+            });
+
+            card.appendChild(invoiceButton);
+
+            // Cancel order
+            if (["pending", "placed"].includes(normalizedStatus)) {
+                const cancelButton = createElement(
+                    "button", "cancel-btn", "Cancel Order"
+                );
+
+                cancelButton.type = "button";
+                cancelButton.addEventListener("click", () => {
+                    cancelOrder(order.id, cancelButton);
+                });
+
+                card.appendChild(cancelButton);
+
+            } else if (normalizedStatus === "cancelled") {
+                card.appendChild(createElement(
+                    "p", "cancelled-message",
+                    "This order has been cancelled."
+                ));
+            }
+
+            // Return details
+            const existingReturn = customerReturns.find(
+                item => Number(item.order_id) === Number(order.id)
+            );
+
+            if (existingReturn) {
+                card.appendChild(createReturnDetails(existingReturn));
+
+            } else if (normalizedStatus === "delivered") {
+                const returnButton = createElement(
+                    "button", "return-btn", "Return Product"
+                );
+
+                returnButton.type = "button";
+                returnButton.addEventListener("click", () => {
+                    showReturnForm(order.id);
+                });
+
+                card.appendChild(returnButton);
+                card.appendChild(createReturnForm(order.id));
+
+                card.appendChild(createElement(
+                    "p", "small-note",
+                    "Return requests are available for delivered orders."
+                ));
+            }
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "error-message";
+    }
+}
+
+// INITIAL LOAD
+loadOrders();
+
+</script>
+
+</body>
+</html>

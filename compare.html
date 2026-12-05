@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090d1c">
+    <title>Compare Products | SmartShop AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #f5f5ff;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(110,65,220,.22), transparent 40%),
+                radial-gradient(ellipse at 90% 15%, rgba(36,112,255,.17), transparent 35%),
+                #090d1c;
+        }
+
+        .site-header {
+            padding: 25px 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+            background: rgba(255,255,255,.045);
+            backdrop-filter: blur(16px);
+        }
+
+        .site-header h1 {
+            margin: 0 0 8px;
+            font-size: 29px;
+            color: #fff;
+        }
+
+        .site-header h1 span {
+            color: #a78bfa;
+        }
+
+        .site-header p {
+            margin: 0;
+            color: #aab3ce;
+        }
+
+        .compare-container {
+            width: min(1200px, 94%);
+            margin: 35px auto 65px;
+        }
+
+        .compare-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .compare-title h2 {
+            margin: 0 0 10px;
+            color: #fff;
+            font-size: clamp(25px, 4vw, 35px);
+        }
+
+        .compare-title p {
+            margin: 0;
+            color: #9ca8c5;
+        }
+
+        .compare-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding: 17px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 17px;
+            background: rgba(255,255,255,.045);
+        }
+
+        button, .back-link {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            border: 0;
+            padding: 11px 17px;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #7c3aed, #2563eb);
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        button:hover, .back-link:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.13);
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .clear-button, .remove-button {
+            background: linear-gradient(110deg, #e11d48, #be123c);
+        }
+
+        .compare-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 19px;
+            background: rgba(19,26,49,.96);
+            box-shadow: 0 15px 45px rgba(0,0,0,.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 17px;
+            border: 1px solid rgba(255,255,255,.075);
+            text-align: center;
+            vertical-align: middle;
+            color: #dce3f8;
+        }
+
+        th {
+            min-width: 190px;
+            background: linear-gradient(
+                135deg,
+                rgba(109,40,217,.35),
+                rgba(37,99,235,.25)
+            );
+            color: white;
+        }
+
+        th:first-child {
+            min-width: 150px;
+        }
+
+        td:first-child {
+            background: rgba(255,255,255,.045);
+            color: #c4b5fd;
+            font-weight: 750;
+            text-align: left;
+            min-width: 150px;
+        }
+
+        tr:hover td:not(:first-child) {
+            background: rgba(124,58,237,.055);
+        }
+
+        .product-image {
+            display: block;
+            width: 130px;
+            height: 130px;
+            max-width: 100%;
+            margin: 0 auto 12px;
+            padding: 8px;
+            object-fit: contain;
+            border-radius: 13px;
+            background: rgba(255,255,255,.95);
+        }
+
+        .product-name {
+            margin: 8px 0;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        .product-price {
+            color: #f0abfc;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .remove-button {
+            margin-top: 10px;
+            padding: 8px 13px;
+            font-size: 12px;
+        }
+
+        .cart-button {
+            margin-top: 8px;
+            background: linear-gradient(110deg, #7c3aed, #2563eb);
+        }
+
+        .empty-message {
+            padding: 55px 20px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 20px;
+            background: rgba(255,255,255,.055);
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty-message h3 {
+            color: #fff;
+            font-size: 23px;
+        }
+
+        .empty-message p {
+            color: #aab3ce;
+            margin-bottom: 22px;
+        }
+
+        .feature-list {
+            text-align: left;
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .feature-list li {
+            margin: 7px 0;
+            color: #cbd5e1;
+        }
+
+        .compare-footer {
+            margin-top: 35px;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,.08);
+            color: #77829f;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .compare-container {
+                width: 96%;
+                margin-top: 22px;
+            }
+
+            .compare-actions {
+                padding: 13px;
+            }
+
+            th, td {
+                padding: 11px;
+            }
+
+            .product-image {
+                width: 95px;
+                height: 95px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <h1>⚖ SmartShop <span>AI</span></h1>
+    <p>Compare products and make smarter shopping decisions.</p>
+</header>
+
+<main class="compare-container">
+
+    <div class="compare-title">
+        <h2>Product Comparison</h2>
+        <p>Compare prices, features, brands and availability.</p>
+    </div>
+
+    <div class="compare-actions">
+        <a href="/" class="back-link">← Continue Shopping</a>
+
+        <button class="clear-button" onclick="clearComparison()">
+            🗑 Clear All
+        </button>
+    </div>
+
+    <div id="compareContent">
+        Loading comparison...
+    </div>
+
+    <footer class="compare-footer">
+        SmartShop AI · Compare Smart · Shop Better
+    </footer>
+
+</main>
+
+<script>
+const COMPARE_KEY = "smartshop_compare";
+
+function getCompareProducts() {
+    try {
+        return JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function money(value) {
+    const amount = Number(value);
+    return "₹" + (Number.isFinite(amount) ? amount.toFixed(2) : "0.00");
+}
+
+function safeText(value) {
+    return String(value ?? "Not available");
+}
+
+function getFeatures(product) {
+    let features = product.features ?? product.product_features ?? [];
+
+    if (typeof features === "string") {
+        try {
+            features = JSON.parse(features);
+        } catch {
+            features = features.split(/[,;\n]/);
+        }
+    }
+
+    if (!Array.isArray(features)) return [];
+
+    return features.map(item => {
+        if (typeof item === "string") return item;
+
+        if (item && typeof item === "object") {
+            return item.name ?? item.feature ?? item.value ?? "";
+        }
+
+        return "";
+    }).filter(Boolean);
+}
+
+function createCell(row, value) {
+    const cell = document.createElement("td");
+
+    if (value instanceof Node) {
+        cell.appendChild(value);
+    } else {
+        cell.textContent = safeText(value);
+    }
+
+    row.appendChild(cell);
+}
+
+function removeProduct(productId) {
+    const products = getCompareProducts().filter(
+        product => Number(product.id) !== Number(productId)
+    );
+
+    localStorage.setItem(COMPARE_KEY, JSON.stringify(products));
+    renderComparison();
+}
+
+function clearComparison() {
+    if (!confirm("Remove all products from comparison?")) return;
+
+    localStorage.removeItem(COMPARE_KEY);
+    renderComparison();
+}
+
+function addToCart(productId) {
+    fetch("/api/cart", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({
+            product_id: productId,
+            quantity: 1
+        })
+    })
+    .then(async response => {
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || result.message || "Could not add product");
+        }
+
+        alert(result.message || "Product added to cart!");
+    })
+    .catch(error => {
+        alert(error.message);
+    });
+}
+
+function renderComparison() {
+    const container = document.getElementById("compareContent");
+    const products = getCompareProducts();
+
+    container.replaceChildren();
+
+    if (products.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-message";
+
+        const icon = document.createElement("div");
+        icon.className = "empty-icon";
+        icon.textContent = "⚖️";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "No Products to Compare";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent =
+            "Go to the store and add products using the Compare button.";
+
+        const link = document.createElement("a");
+        link.href = "/";
+        link.className = "back-link";
+        link.textContent = "Explore Products";
+
+        empty.append(icon, heading, paragraph, link);
+        container.appendChild(empty);
+        return;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "compare-table-wrapper";
+
+    const table = document.createElement("table");
+
+    const headingRow = document.createElement("tr");
+
+    const firstHeading = document.createElement("th");
+    firstHeading.textContent = "Product Details";
+    headingRow.appendChild(firstHeading);
+
+    products.forEach(product => {
+        const th = document.createElement("th");
+
+        const name = document.createElement("div");
+        name.className = "product-name";
+        name.textContent = safeText(product.name);
+
+        const image = document.createElement("img");
+        image.className = "product-image";
+        image.alt = safeText(product.name);
+        image.src = product.image_url || "/static/images/no-image.png";
+
+        image.onerror = function() {
+            this.onerror = null;
+            this.src = "https://placehold.co/130x130?text=No+Image";
+        };
+
+        const remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.textContent = "✕ Remove";
+        remove.addEventListener("click", () => removeProduct(product.id));
+
+        th.append(image, name, remove);
+        headingRow.appendChild(th);
+    });
+
+    table.appendChild(headingRow);
+
+    function addRow(label, getValue) {
+        const row = document.createElement("tr");
+
+        const labelCell = document.createElement("td");
+        labelCell.textContent = label;
+        row.appendChild(labelCell);
+
+        products.forEach(product => {
+            createCell(row, getValue(product));
+        });
+
+        table.appendChild(row);
+    }
+
+    addRow("Product Name", p => p.name);
+    addRow("Brand", p => p.brand || "Not specified");
+    addRow("Category", p => p.category);
+
+    addRow("Price", p => {
+        const price = document.createElement("span");
+        price.className = "product-price";
+        price.textContent = money(p.price);
+        return price;
+    });
+
+    addRow("Stock", p => Number(p.stock) > 0
+        ? `Available (${p.stock})`
+        : "Out of Stock"
+    );
+
+    addRow("Description", p => p.description || "Not available");
+
+    addRow("Features", p => {
+        const list = document.createElement("ul");
+        list.className = "feature-list";
+
+        const features = getFeatures(p);
+
+        if (features.length === 0) {
+            const li = document.createElement("li");
+            li.textContent = "No features available";
+            list.appendChild(li);
+        } else {
+            features.forEach(feature => {
+                const li = document.createElement("li");
+                li.textContent = feature;
+                list.appendChild(li);
+            });
+        }
+
+        return list;
+    });
+
+    const actionRow = document.createElement("tr");
+
+    const actionLabel = document.createElement("td");
+    actionLabel.textContent = "Purchase";
+    actionRow.appendChild(actionLabel);
+
+    products.forEach(product => {
+        const cell = document.createElement("td");
+
+        const button = document.createElement("button");
+        button.className = "cart-button";
+        button.textContent = "🛒 Add to Cart";
+        button.disabled = Number(product.stock) <= 0;
+
+        button.addEventListener("click", () => {
+            addToCart(product.id);
+        });
+
+        cell.appendChild(button);
+        actionRow.appendChild(cell);
+    });
+
+    table.appendChild(actionRow);
+
+    wrapper.appendChild(table);
+    container.appendChild(wrapper);
+}
+
+renderComparison();
+</script>
+
+</body>
+</html>

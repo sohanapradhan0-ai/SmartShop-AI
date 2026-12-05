@@ -1,0 +1,2859 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SmartShop AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #090d1c;
+    --card: #151d35;
+    --card-light: #1c2745;
+    --border: rgba(255,255,255,.09);
+    --text: #f3f4ff;
+    --muted: #9ca8c5;
+    --purple: #8b5cf6;
+    --blue: #3b82f6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(110,65,220,.20), transparent 40%),
+        radial-gradient(ellipse at 90% 15%, rgba(36,112,255,.15), transparent 35%),
+        var(--bg);
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    padding: 25px 20px;
+    text-align: center;
+    background: rgba(255,255,255,.045);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 800;
+    color: white;
+}
+
+header p {
+    margin: 0;
+    color: #b9c3df;
+}
+
+/* MAIN CONTAINER */
+
+.admin-container {
+    max-width: 1450px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.admin-heading {
+    color: white;
+    font-size: 28px;
+    margin: 0 0 24px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #1c2745, #111a30);
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    transition: .25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139,92,246,.5);
+}
+
+.stat-card h3 {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card p {
+    margin: 0;
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.review-stat {
+    color: #fbbf24 !important;
+}
+
+/* QUICK LINKS */
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.quick-link {
+    display: block;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    color: #e9eaff;
+    text-decoration: none;
+    font-weight: 750;
+    background: linear-gradient(145deg, #1c2745, #111a30);
+    transition: .25s;
+}
+
+.quick-link:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+    background: #202c4e;
+}
+
+.quick-link span {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: normal;
+}
+
+/* SECTION CARDS */
+
+.section-card,
+.admin-card {
+    margin-top: 28px;
+    padding: 24px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #17213c, #111a30);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.section-card h2,
+.admin-card h2 {
+    margin-top: 0;
+    color: #f5f3ff;
+    font-size: 21px;
+}
+
+.section-card h3,
+.admin-card h3 {
+    color: #dce4ff;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.section-header h2 {
+    margin-bottom: 6px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+/* TABLES */
+
+table,
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th,
+td {
+    padding: 14px;
+    border-bottom: 1px solid rgba(255,255,255,.075);
+    text-align: left;
+    vertical-align: middle;
+    color: #dce3f8;
+    font-size: 13px;
+}
+
+th {
+    color: #d9ccff;
+    background: rgba(124,58,237,.15);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition: background .2s;
+}
+
+tbody tr:hover {
+    background: rgba(139,92,246,.07);
+}
+
+td:first-child {
+    color: #c4b5fd;
+    font-weight: 600;
+}
+
+/* FORMS */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 10px;
+    outline: none;
+    color: #f5f5ff;
+    background: #101a31;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: .2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139,92,246,.13);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #77839f;
+}
+
+input[type="file"] {
+    padding: 10px;
+}
+
+input[type="datetime-local"] {
+    color-scheme: dark;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    color: #cbd5f5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+option {
+    color: white;
+    background: #151d35;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(110deg, #7c3aed, #2563eb);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .22s;
+}
+
+button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-btn,
+.cancel-btn {
+    background: #475569;
+}
+
+.edit-btn {
+    background: linear-gradient(110deg, #2563eb, #0891b2);
+}
+
+.delete-btn {
+    background: linear-gradient(110deg, #e11d48, #be123c);
+}
+
+.clear-button {
+    background: #475569;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* PRODUCT IMAGES */
+
+.product-image {
+    width: 55px;
+    height: 55px;
+    padding: 4px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: white;
+}
+
+/* INVENTORY */
+
+#inventorySummary .stat-card {
+    flex: 1;
+    min-width: 140px;
+    margin: 0;
+}
+
+#inventorySummary .stat-card h3 {
+    font-size: 24px;
+    color: white;
+}
+
+#inventorySummary .stat-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* COUPON MANAGEMENT */
+
+.coupon-form {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(255,255,255,.035);
+    margin-bottom: 22px;
+}
+
+.coupon-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.coupon-active {
+    color: #86efac;
+    background: rgba(22,163,74,.17);
+}
+
+.coupon-inactive {
+    color: #fda4af;
+    background: rgba(225,29,72,.17);
+}
+
+/* FLASH SALES */
+
+.admin-section {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #17213c, #111a30);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.admin-section h2 {
+    color: white;
+}
+
+.admin-section p {
+    color: var(--muted);
+}
+
+.admin-section .admin-card {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255,255,255,.035);
+}
+
+.admin-section .btn-primary {
+    background: linear-gradient(110deg, #7c3aed, #2563eb);
+}
+
+.admin-section .btn-secondary {
+    background: #475569;
+}
+
+.admin-section .btn-danger {
+    background: #dc2626;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* RETURN & REFUND */
+
+.return-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.return-pending {
+    color: #fcd34d;
+    background: rgba(217,119,6,.17);
+}
+
+.return-approved {
+    color: #86efac;
+    background: rgba(22,163,74,.17);
+}
+
+.return-rejected {
+    color: #fda4af;
+    background: rgba(225,29,72,.17);
+}
+
+.return-completed,
+.return-refunded {
+    color: #67e8f9;
+    background: rgba(8,145,178,.17);
+}
+
+.return-processing {
+    color: #c4b5fd;
+    background: rgba(124,58,237,.2);
+}
+
+.return-action {
+    min-width: 190px;
+}
+
+.return-action select,
+.return-action textarea,
+.return-action input {
+    margin-bottom: 8px;
+}
+
+.return-update-btn {
+    width: 100%;
+}
+
+/* MESSAGES */
+
+#adminMessage,
+#productMessage,
+#couponAdminMessage,
+#couponListMessage,
+#returnAdminMessage,
+#inventoryMessage,
+#flashSaleMessage,
+#flashSaleListMessage {
+    font-weight: 600;
+    font-size: 13px;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+/* BACK TO SHOP */
+
+.logout-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 19px;
+    color: white;
+    background: linear-gradient(110deg, #7c3aed, #2563eb);
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.logout-link:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 850px) {
+    .quick-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-container {
+        padding: 12px;
+    }
+
+    .section-card,
+    .admin-card,
+    .admin-section {
+        padding: 17px;
+    }
+}
+
+@media(max-width: 550px) {
+    .stats-grid,
+    .form-grid,
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .admin-heading {
+        font-size: 23px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .section-card,
+    .admin-card,
+    .admin-section {
+        padding: 13px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartShop AI</h1>
+    <p>Admin Dashboard</p>
+</header>
+
+<main class="admin-container">
+
+    <h2 class="admin-heading">Dashboard Overview</h2>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Sales</h3>
+            <p id="totalSales">₹0.00</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Orders</h3>
+            <p id="totalOrders">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Customers</h3>
+            <p id="totalCustomers">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Products</h3>
+            <p id="totalProducts">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Reviews</h3>
+            <p id="totalReviews" class="review-stat">0</p>
+        </div>
+
+    </div>
+
+    <!-- ADMIN QUICK LINKS -->
+
+    <section class="quick-links">
+
+        <a href="/admin/reviews" class="quick-link">
+            ⭐ Manage Customer Reviews
+            <span>View and delete customer product reviews</span>
+        </a>
+
+        <a href="/admin" class="quick-link">
+            📦 Product Management
+            <span>Add, edit and manage products</span>
+        </a>
+
+        <a href="/admin" class="quick-link">
+            🛒 Order Management
+            <span>View orders and update delivery status</span>
+        </a>
+
+    </section>
+
+    <!-- PRODUCT MANAGEMENT -->
+
+    <section class="section-card">
+
+        <div class="section-header">
+            <h2>Product Management</h2>
+            <div class="section-card" style="margin-top:20px;">
+                <div class="section-header">
+                    <div>
+                        <h2>📦 Inventory & Stock Alerts</h2>
+                        <p class="hint">Monitor product stock and identify low-stock products.</p>
+                    </div>
+                    <button type="button" onclick="loadInventory()">Refresh Stock</button>
+                </div>
+                <div id="inventorySummary" style="display:flex;gap:15px;flex-wrap:wrap;margin:20px 0;">
+                    <div class="stat-card">
+                        <h3 id="totalStockProducts">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="lowStockProducts">0</h3>
+                        <p>Low Stock</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="outStockProducts">0</h3>
+                        <p>Out of Stock</p>
+                    </div>
+                </div>
+                <p id="inventoryMessage">Loading inventory...</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product</th>
+                            <th>Current Stock</th>
+                            <th>Stock Status</th>
+                            <th>Update Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable">
+                        <tr>
+                            <td colspan="5">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" id="addProductBtn">
+                + Add New Product
+            </button>
+        </div>
+
+        <p id="productMessage">Loading products...</p>
+
+        <div id="productFormSection" class="hidden">
+
+            <h3 id="productFormTitle">Add New Product</h3>
+
+            <form id="productForm" enctype="multipart/form-data">
+
+                <input type="hidden" id="productId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="productName">Product Name *</label>
+                        <input type="text" id="productName" required maxlength="200">
+                    </div>
+
+                    <div>
+                        <label for="productCategory">Category *</label>
+                        <select id="productCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Mobiles">Mobiles</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Beauty">Beauty</option>
+                            <option value="Home">Home</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="productBrand">Brand</label>
+                        <input type="text" id="productBrand" maxlength="120">
+                    </div>
+
+                    <div>
+                        <label for="productSku">SKU</label>
+                        <input type="text" id="productSku" maxlength="80">
+                    </div>
+
+                    <div>
+                        <label for="productPrice">Price (₹) *</label>
+                        <input type="number" id="productPrice" min="0" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label for="productStock">Stock *</label>
+                        <input type="number" id="productStock" min="0" step="1" required>
+                    </div>
+
+                    <div class="full-width">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription"></textarea>
+                    </div>
+
+                    <div class="full-width">
+                        <label for="productImages">Product Images</label>
+                        <input type="file" id="productImages"
+                               accept=".jpg,.jpeg,.png,.webp" multiple>
+
+                        <p class="hint">
+                            Select JPG, JPEG, PNG, or WEBP images.
+                            Maximum total upload size: 10 MB.
+                            New images are added to existing images when editing.
+                        </p>
+                    </div>
+
+                    <div class="full-width">
+                        <label for="productFeatures">Features (JSON)</label>
+                        <textarea id="productFeatures">[]</textarea>
+                        <p class="hint">
+                            Example: ["Fast delivery", "Premium quality"]
+                        </p>
+                    </div>
+
+                    <div class="full-width">
+                        <label for="productSpecifications">Specifications (JSON)</label>
+                        <textarea id="productSpecifications">{}</textarea>
+                        <p class="hint">
+                            Example: {"Color":"Black","Warranty":"1 year"}
+                        </p>
+                    </div>
+
+                    <div class="full-width">
+                        <label for="productVariants">Product Variants (JSON)</label>
+                        <textarea id="productVariants">[]</textarea>
+                        <p class="hint">
+                            Example:
+                            [{"variant_name":"Color","variant_value":"Black","price":null,"stock":10}]
+                        </p>
+                        <p class="hint">
+                            Existing variants are preserved when editing.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="saveProductBtn">
+                        Save Product
+                    </button>
+
+                    <button type="button" class="cancel-btn" id="cancelProductBtn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+
+        <h3>All Products</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Variants</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="productsTable">
+                <tr>
+                    <td colspan="9">Loading products...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+    <!-- ORDER MANAGEMENT -->
+
+    <section class="section-card">
+
+        <h2>Manage Orders</h2>
+
+        <p id="adminMessage">Loading admin data...</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="ordersTable"></tbody>
+        </table>
+
+    </section>
+
+    <!-- COUPON MANAGEMENT -->
+
+    <section class="section-card">
+
+        <div class="section-header">
+            <div>
+                <h2>🎁 Coupon Management</h2>
+                <p class="hint">
+                    Create and manage customer discount coupons.
+                </p>
+            </div>
+
+            <button type="button" onclick="loadCoupons()">
+                Refresh Coupons
+            </button>
+        </div>
+
+        <div class="coupon-form">
+
+            <h3>Create New Coupon</h3>
+
+            <form id="couponForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="couponCode">Coupon Code *</label>
+                        <input
+                            type="text"
+                            id="couponCode"
+                            maxlength="50"
+                            placeholder="Example: SAVE20"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="discountType">Discount Type *</label>
+                        <select id="discountType" required>
+                            <option value="percentage">Percentage (%)</option>
+                            <option value="fixed">Fixed Amount (₹)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="discountValue">Discount Value *</label>
+                        <input
+                            type="number"
+                            id="discountValue"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="minOrder">Minimum Order Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="minOrder"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="maxDiscount">Maximum Discount (₹)</label>
+                        <input
+                            type="number"
+                            id="maxDiscount"
+                            min="0"
+                            step="0.01"
+                            placeholder="Optional"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="usageLimit">Usage Limit</label>
+                        <input
+                            type="number"
+                            id="usageLimit"
+                            min="1"
+                            step="1"
+                            placeholder="Unlimited if empty"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="couponStart">Start Date</label>
+                        <input type="datetime-local" id="couponStart">
+                    </div>
+
+                    <div>
+                        <label for="couponEnd">Expiry Date</label>
+                        <input type="datetime-local" id="couponEnd">
+                    </div>
+
+                </div>
+
+                <p id="couponAdminMessage" role="status"></p>
+
+                <div class="form-actions">
+                    <button type="submit" id="createCouponButton">
+                        Create Coupon
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <h3>All Coupons</h3>
+
+        <p id="couponListMessage">Loading coupons...</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Coupon</th>
+                    <th>Discount</th>
+                    <th>Minimum Order</th>
+                    <th>Max Discount</th>
+                    <th>Usage</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="couponsTable"></tbody>
+        </table>
+
+    </section>
+    <!-- FLASH SALE MANAGEMENT -->
+    <section class="admin-section" id="flashSaleManagement">
+        <div class="section-header">
+            <div>
+                <h2>⚡ Flash Sale Management</h2>
+                <p>Create and manage limited-time product discounts.</p>
+            </div>
+            <button class="btn btn-primary" onclick="loadFlashSales()">
+                Refresh
+            </button>
+        </div>
+        
+        <div class="admin-card">
+            <h3 id="flashSaleFormTitle">Create Flash Sale</h3>
+            <form id="flashSaleForm">
+                <input type="hidden" id="flashSaleId">
+                <div class="form-grid">
+                    <div>
+                        <label for="flashProduct">Select Product</label>
+                        <select id="flashProduct" required>
+                            <option value="">Loading products...</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="flashDiscount">Discount Percentage</label>
+                        <input
+                        type="number"
+                        id="flashDiscount"
+                        min="1"
+                        max="99"
+                        step="0.01"
+                        placeholder="Example: 20"
+                        required
+                        >
+                    </div>
+                    <div>
+                        <label for="flashStart">Start Date & Time</label>
+                        <input type="datetime-local" id="flashStart" required>
+                    </div>
+                    
+                    <div>
+                        <label for="flashEnd">End Date & Time</label>
+                        <input type="datetime-local" id="flashEnd" required>
+                    </div>
+                </div>
+                <p id="flashSaleMessage" class="hint"></p>
+                
+                <button type="submit" class="btn btn-primary" id="saveFlashSaleButton">
+                    Create Flash Sale
+                </button>
+                
+                <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="resetFlashSaleForm()"
+                >
+                Clear
+            </button>
+        </form>
+    </div>
+    
+    <div class="admin-card">
+        <h3>All Flash Sales</h3>
+
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Original Price</th>
+                        <th>Discount</th>
+                        <th>Sale Price</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="flashSalesTable">
+                    <tr>
+                        <td colspan="8">Loading flash sales...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="flashSaleListMessage" class="hint"></p>
+    </div>
+</section>
+
+    <!-- RETURN & REFUND MANAGEMENT -->
+
+    <section class="section-card">
+        <div class="section-header">
+            <div>
+                <h2>↩️ Return & Refund Management</h2>
+                <p class="hint">
+                    Customer return requests approve, reject and manage refunds.
+                </p>
+            </div>
+            <button type="button" onclick="loadAdminReturns()">
+                Refresh Returns
+            </button>
+        </div>
+        <p id="returnAdminMessage">Loading return requests...</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Return ID</th>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Reason</th>
+                    <th>Description</th>
+                    <th>Return Status</th>
+                    <th>Refund Status</th>
+                    <th>Admin Action</th>
+                </tr>
+            </thead>
+            <tbody id="returnsTable">
+                <tr>
+                    <td colspan="9">Loading return requests...</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <a href="/" class="logout-link">Back to Shop</a>
+
+</main>
+
+<script>
+
+const statusOptions = [
+    "Placed",
+    "Confirmed",
+    "Shipped",
+    "Out for Delivery",
+    "Delivered"
+];
+
+const money = value =>
+    "₹" + Number(value || 0).toFixed(2);
+
+function showMessage(elementId, message, success = false) {
+    const element = document.getElementById(elementId);
+    element.textContent = message;
+    element.style.color = success ? "green" : "red";
+}
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch (_) {
+        throw new Error("Server se valid JSON response nahi mila.");
+    }
+
+    if (response.status === 401) {
+        window.location.href = "/login";
+        throw new Error("Please login first.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || "Request failed");
+    }
+
+    return data;
+}
+
+// ------------------------------
+// DASHBOARD STATISTICS
+// ------------------------------
+
+async function loadStats() {
+
+    const data = await apiRequest("/api/admin/stats");
+
+    document.getElementById("totalSales").textContent =
+        money(data.total_sales);
+
+    document.getElementById("totalOrders").textContent =
+        data.total_orders;
+
+    document.getElementById("totalCustomers").textContent =
+        data.total_customers;
+
+    document.getElementById("totalProducts").textContent =
+        data.total_products;
+}
+
+// ------------------------------
+// REVIEW STATISTICS
+// ------------------------------
+
+async function loadReviewStats() {
+
+    try {
+
+        const reviews = await apiRequest("/api/admin/reviews");
+
+        document.getElementById("totalReviews").textContent =
+            Array.isArray(reviews) ? reviews.length : "—";
+
+    } catch (error) {
+
+        document.getElementById("totalReviews").textContent = "—";
+        console.error("Review statistics:", error);
+
+    }
+}
+
+// ------------------------------
+// PRODUCT MANAGEMENT
+// ------------------------------
+
+const productForm = document.getElementById("productForm");
+
+const productFormSection =
+    document.getElementById("productFormSection");
+
+function openProductForm() {
+
+    productForm.reset();
+
+    document.getElementById("productId").value = "";
+    document.getElementById("productFeatures").value = "[]";
+    document.getElementById("productSpecifications").value = "{}";
+    document.getElementById("productVariants").value = "[]";
+
+    document.getElementById("productFormTitle").textContent =
+        "Add New Product";
+
+    document.getElementById("saveProductBtn").textContent =
+        "Save Product";
+
+    productFormSection.classList.remove("hidden");
+
+    productFormSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeProductForm() {
+
+    productForm.reset();
+    productFormSection.classList.add("hidden");
+
+}
+
+document.getElementById("addProductBtn")
+    .addEventListener("click", openProductForm);
+
+document.getElementById("cancelProductBtn")
+    .addEventListener("click", closeProductForm);
+
+async function loadProducts() {
+
+    const products = await apiRequest("/api/admin/products");
+
+    const table = document.getElementById("productsTable");
+
+    table.replaceChildren();
+
+    if (!Array.isArray(products) || !products.length) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 9;
+        cell.textContent = "No products found.";
+
+        row.appendChild(cell);
+        table.appendChild(row);
+
+        return;
+    }
+
+    products.forEach(product => {
+
+        const row = document.createElement("tr");
+
+        const imageCell = document.createElement("td");
+        const image = document.createElement("img");
+
+        image.className = "product-image";
+        image.alt = product.name || "Product image";
+
+        if (product.image_url) {
+            image.src = product.image_url;
+        } else {
+            image.alt = "No image";
+        }
+
+        image.onerror = () => {
+            image.onerror = null;
+            image.style.display = "none";
+        };
+
+        imageCell.appendChild(image);
+        row.appendChild(imageCell);
+
+        function addCell(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "-";
+            row.appendChild(cell);
+        }
+
+        addCell(product.id);
+        addCell(product.name);
+        addCell(product.category);
+        addCell(product.brand || "-");
+        addCell(money(product.price));
+        addCell(product.stock);
+        addCell((product.variants || []).length);
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+        editButton.className = "edit-btn";
+
+        editButton.addEventListener("click", () => {
+            editProduct(product);
+        });
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+        deleteButton.style.marginLeft = "6px";
+
+        deleteButton.addEventListener("click", () => {
+            deleteProduct(product.id, product.name);
+        });
+
+        actionCell.append(editButton, deleteButton);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+
+    });
+
+    document.getElementById("totalProducts").textContent =
+        products.length;
+}
+
+function editProduct(product) {
+
+    productForm.reset();
+
+    document.getElementById("productId").value = product.id;
+    document.getElementById("productName").value = product.name || "";
+
+    document.getElementById("productCategory").value =
+        product.category || "";
+
+    document.getElementById("productBrand").value =
+        product.brand || "";
+
+    document.getElementById("productSku").value =
+        product.sku || "";
+
+    document.getElementById("productPrice").value =
+        product.price ?? 0;
+
+    document.getElementById("productStock").value =
+        product.stock ?? 0;
+
+    document.getElementById("productDescription").value =
+        product.description || "";
+
+    document.getElementById("productFeatures").value =
+        JSON.stringify(product.features || [], null, 2);
+
+    document.getElementById("productSpecifications").value =
+        JSON.stringify(product.specifications || {}, null, 2);
+
+    document.getElementById("productVariants").value = "[]";
+
+    document.getElementById("productFormTitle").textContent =
+        "Edit Product #" + product.id;
+
+    document.getElementById("saveProductBtn").textContent =
+        "Update Product";
+
+    productFormSection.classList.remove("hidden");
+
+    productFormSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+productForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const saveButton = document.getElementById("saveProductBtn");
+
+    const productId =
+        document.getElementById("productId").value;
+
+    const formData = new FormData();
+
+    formData.append("name",
+        document.getElementById("productName").value.trim());
+
+    formData.append("category",
+        document.getElementById("productCategory").value);
+
+    formData.append("brand",
+        document.getElementById("productBrand").value.trim());
+
+    formData.append("sku",
+        document.getElementById("productSku").value.trim());
+
+    formData.append("price",
+        document.getElementById("productPrice").value);
+
+    formData.append("stock",
+        document.getElementById("productStock").value);
+
+    formData.append("description",
+        document.getElementById("productDescription").value);
+
+    formData.append("features",
+        document.getElementById("productFeatures").value);
+
+    formData.append("specifications",
+        document.getElementById("productSpecifications").value);
+
+    formData.append("variants",
+        document.getElementById("productVariants").value);
+
+    const selectedImages =
+        document.getElementById("productImages").files;
+
+    for (const file of selectedImages) {
+        formData.append("images", file);
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+
+        const url = productId
+            ? `/api/admin/products/${productId}`
+            : "/api/admin/products";
+
+        const method = productId ? "PUT" : "POST";
+
+        const data = await apiRequest(url, {
+            method,
+            body: formData
+        });
+
+        showMessage("productMessage", data.message, true);
+
+        closeProductForm();
+
+        await loadProducts();
+        await loadStats();
+
+    } catch (error) {
+
+        showMessage("productMessage", error.message);
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.textContent = productId
+            ? "Update Product"
+            : "Save Product";
+
+    }
+
+});
+
+async function deleteProduct(productId, productName) {
+
+    const confirmed = confirm(
+        `Are you sure you want to delete "${productName}"?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const data = await apiRequest(
+            `/api/admin/products/${productId}`,
+            { method: "DELETE" }
+        );
+
+        showMessage("productMessage", data.message, true);
+
+        await loadProducts();
+        await loadStats();
+
+    } catch (error) {
+
+        showMessage("productMessage", error.message);
+
+    }
+}
+
+// ------------------------------
+// ORDER MANAGEMENT
+// ------------------------------
+
+async function updateOrderStatus(orderId, select, button) {
+
+    const newStatus = select.value;
+
+    if (!confirm(
+        `Update order #${orderId} to ${newStatus}?`
+    )) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+
+        const data = await apiRequest(
+            `/api/admin/orders/${orderId}/status`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        showMessage("adminMessage", data.message, true);
+
+        await loadOrders();
+        await loadStats();
+
+    } catch (error) {
+
+        showMessage("adminMessage", error.message);
+
+        button.disabled = false;
+        button.textContent = "Update";
+
+    }
+}
+
+async function loadOrders() {
+
+    const orders = await apiRequest("/api/admin/orders");
+
+    const table = document.getElementById("ordersTable");
+
+    table.replaceChildren();
+
+    if (!Array.isArray(orders) || !orders.length) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+        cell.textContent = "No orders found.";
+
+        row.appendChild(cell);
+        table.appendChild(row);
+
+        return;
+    }
+
+    orders.forEach(order => {
+
+        const row = document.createElement("tr");
+
+        function addCell(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "Not available";
+            row.appendChild(cell);
+            return cell;
+        }
+
+        addCell("#" + order.id);
+        addCell(order.customer_name);
+        addCell(order.customer_email);
+        addCell(money(order.total));
+        addCell(order.status || "Placed");
+
+        const actionCell = document.createElement("td");
+
+        const currentStatus = String(
+            order.status || "Placed"
+        ).trim();
+
+        if (currentStatus.toLowerCase() === "cancelled") {
+
+            actionCell.textContent = "Cancelled";
+
+        } else {
+
+            const select = document.createElement("select");
+
+            statusOptions.forEach(status => {
+
+                const option = document.createElement("option");
+
+                option.value = status;
+                option.textContent = status;
+
+                if (
+                    status.toLowerCase() ===
+                    currentStatus.toLowerCase()
+                ) {
+                    option.selected = true;
+                }
+
+                select.appendChild(option);
+
+            });
+
+            const button = document.createElement("button");
+
+            button.textContent = "Update";
+            button.style.marginLeft = "7px";
+
+            button.addEventListener("click", () => {
+                updateOrderStatus(order.id, select, button);
+            });
+
+            actionCell.append(select, button);
+
+        }
+
+        row.appendChild(actionCell);
+        table.appendChild(row);
+
+    });
+}
+
+// ------------------------------
+// COUPON MANAGEMENT
+// ------------------------------
+
+function showCouponMessage(message, success = false) {
+
+    const element =
+        document.getElementById("couponAdminMessage");
+
+    element.textContent = message;
+
+    element.style.color = success ? "green" : "red";
+
+}
+
+function formatCouponDate(value) {
+
+    if (!value) return "No expiry";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return value;
+
+    return date.toLocaleString();
+
+}
+
+// LOAD ALL COUPONS
+
+async function loadCoupons() {
+
+    const table = document.getElementById("couponsTable");
+
+    const message =
+        document.getElementById("couponListMessage");
+
+    message.textContent = "Loading coupons...";
+
+    table.replaceChildren();
+
+    try {
+
+        const coupons =
+            await apiRequest("/api/admin/coupons");
+
+        if (!Array.isArray(coupons)) {
+            throw new Error("Invalid coupon data received from server.");
+        }
+
+        message.textContent = coupons.length
+            ? `${coupons.length} coupon(s) found.`
+            : "No coupons created yet.";
+
+        coupons.forEach(coupon => {
+
+            const row = document.createElement("tr");
+
+            function addCell(value) {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value ?? "-";
+
+                row.appendChild(cell);
+
+                return cell;
+
+            }
+
+            addCell(coupon.id);
+            addCell(coupon.code);
+
+            addCell(
+                coupon.discount_type === "percentage"
+                    ? `${coupon.discount_value}%`
+                    : money(coupon.discount_value)
+            );
+
+            addCell(money(coupon.min_order_amount));
+
+            addCell(
+                coupon.max_discount == null
+                    ? "No limit"
+                    : money(coupon.max_discount)
+            );
+
+            addCell(
+                coupon.usage_limit == null
+                    ? `${coupon.used_count || 0} / Unlimited`
+                    : `${coupon.used_count || 0} / ${coupon.usage_limit}`
+            );
+
+            addCell(formatCouponDate(coupon.end_date));
+
+            const statusCell = document.createElement("td");
+
+            const status = document.createElement("span");
+
+            const active = Boolean(Number(coupon.is_active));
+
+            status.className = active
+                ? "coupon-status coupon-active"
+                : "coupon-status coupon-inactive";
+
+            status.textContent = active ? "Active" : "Inactive";
+
+            statusCell.appendChild(status);
+
+            row.appendChild(statusCell);
+
+            const actions = document.createElement("td");
+
+            const toggleButton = document.createElement("button");
+
+            toggleButton.textContent =
+                active ? "Deactivate" : "Activate";
+
+            toggleButton.className = "secondary-btn";
+
+            toggleButton.addEventListener("click", () => {
+                changeCouponStatus(coupon.id, !active);
+            });
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
+            deleteButton.style.marginLeft = "6px";
+
+            deleteButton.addEventListener("click", () => {
+                deleteCoupon(coupon.id, coupon.code);
+            });
+
+            actions.append(toggleButton, deleteButton);
+
+            row.appendChild(actions);
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+// CREATE COUPON
+
+document.getElementById("couponForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button =
+        document.getElementById("createCouponButton");
+
+    const code = document.getElementById("couponCode")
+        .value.trim().toUpperCase();
+
+    const discountType =
+        document.getElementById("discountType").value;
+
+    const discountValue = Number(
+        document.getElementById("discountValue").value
+    );
+
+    const minOrder = Number(
+        document.getElementById("minOrder").value || 0
+    );
+
+    const maxDiscountValue =
+        document.getElementById("maxDiscount").value;
+
+    const usageLimitValue =
+        document.getElementById("usageLimit").value;
+
+    const startValue =
+        document.getElementById("couponStart").value;
+
+    const endValue =
+        document.getElementById("couponEnd").value;
+
+    if (
+        !code ||
+        !Number.isFinite(discountValue) ||
+        discountValue <= 0
+    ) {
+
+        showCouponMessage(
+            "Enter a valid coupon code and discount."
+        );
+
+        return;
+
+    }
+
+    if (
+        discountType === "percentage" &&
+        discountValue > 100
+    ) {
+
+        showCouponMessage(
+            "Percentage discount cannot exceed 100%."
+        );
+
+        return;
+
+    }
+
+    if (!Number.isFinite(minOrder) || minOrder < 0) {
+
+        showCouponMessage(
+            "Minimum order amount is invalid."
+        );
+
+        return;
+
+    }
+
+    const maxDiscount = maxDiscountValue === ""
+        ? null
+        : Number(maxDiscountValue);
+
+    const usageLimit = usageLimitValue === ""
+        ? null
+        : Number(usageLimitValue);
+
+    if (
+        maxDiscount !== null &&
+        (!Number.isFinite(maxDiscount) || maxDiscount < 0)
+    ) {
+
+        showCouponMessage("Maximum discount is invalid.");
+
+        return;
+
+    }
+
+    if (
+        usageLimit !== null &&
+        (!Number.isInteger(usageLimit) || usageLimit < 1)
+    ) {
+
+        showCouponMessage(
+            "Usage limit must be a positive whole number."
+        );
+
+        return;
+
+    }
+
+    if (
+        startValue &&
+        endValue &&
+        new Date(endValue) <= new Date(startValue)
+    ) {
+
+        showCouponMessage(
+            "Expiry date must be after the start date."
+        );
+
+        return;
+
+    }
+
+    const payload = {
+
+        code: code,
+
+        discount_type: discountType,
+
+        discount_value: discountValue,
+
+        min_order_amount: minOrder,
+
+        max_discount: maxDiscount,
+
+        usage_limit: usageLimit,
+
+        start_date: startValue
+            ? startValue.replace("T", " ") + ":00"
+            : null,
+
+        end_date: endValue
+            ? endValue.replace("T", " ") + ":00"
+            : null
+
+    };
+
+    button.disabled = true;
+    button.textContent = "Creating...";
+
+    try {
+
+        const data = await apiRequest(
+            "/api/admin/coupons",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        showCouponMessage(
+            data.message || "Coupon created successfully!",
+            true
+        );
+
+        this.reset();
+
+        document.getElementById("minOrder").value = "0";
+
+        await loadCoupons();
+
+    } catch (error) {
+
+        showCouponMessage(error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Create Coupon";
+
+    }
+
+});
+
+// ACTIVATE / DEACTIVATE COUPON
+
+async function changeCouponStatus(couponId, active) {
+
+    try {
+
+        const data = await apiRequest(
+            `/api/admin/coupons/${couponId}/status`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    is_active: active
+                })
+            }
+        );
+
+        showCouponMessage(
+            data.message || "Coupon status updated.",
+            true
+        );
+
+        await loadCoupons();
+
+    } catch (error) {
+
+        showCouponMessage(error.message);
+
+    }
+
+}
+
+// DELETE COUPON
+
+async function deleteCoupon(couponId, code) {
+
+    if (!confirm(`Delete coupon ${code}?`)) return;
+
+    try {
+
+        const data = await apiRequest(
+            `/api/admin/coupons/${couponId}`,
+            { method: "DELETE" }
+        );
+
+        showCouponMessage(
+            data.message || "Coupon deleted successfully.",
+            true
+        );
+
+        await loadCoupons();
+
+    } catch (error) {
+
+        showCouponMessage(error.message);
+
+    }
+
+}
+
+// ------------------------------
+// LOAD ADMIN DASHBOARD
+// ------------------------------
+
+async function loadAdminDashboard() {
+
+    try {
+
+        await loadStats();
+        await loadProducts();
+        await loadOrders();
+        await loadReviewStats();
+        await loadInventory();
+
+        showMessage(
+            "adminMessage",
+            "Admin dashboard loaded successfully.",
+            true
+        );
+
+        showMessage(
+            "productMessage",
+            "Products loaded successfully.",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage("adminMessage", error.message);
+        showMessage("productMessage", error.message);
+
+    }
+
+}
+
+
+// ------------------------------
+// RETURN & REFUND MANAGEMENT
+// ------------------------------
+
+function returnStatusClass(status) {
+
+    const value = String(status || "").toLowerCase();
+
+    const classes = {
+        pending: "return-pending",
+        approved: "return-approved",
+        rejected: "return-rejected",
+        completed: "return-completed",
+        processing: "return-processing",
+        refunded: "return-refunded"
+    };
+
+    return classes[value] || "return-pending";
+}
+
+
+async function loadAdminReturns() {
+
+    const table = document.getElementById("returnsTable");
+
+    const message = document.getElementById("returnAdminMessage");
+
+    table.replaceChildren();
+
+    message.textContent = "Loading return requests...";
+
+    try {
+
+        const returns = await apiRequest("/api/admin/returns");
+
+        if (!Array.isArray(returns)) {
+            throw new Error("Invalid return request data.");
+        }
+
+        if (returns.length === 0) {
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 9;
+            cell.textContent = "No return requests found.";
+
+            row.appendChild(cell);
+            table.appendChild(row);
+
+            message.textContent = "No return requests available.";
+
+            return;
+        }
+
+        message.textContent =
+            returns.length + " return request(s) found.";
+
+        returns.forEach(item => {
+
+            const row = document.createElement("tr");
+
+            function addCell(value) {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value ?? "-";
+
+                row.appendChild(cell);
+
+                return cell;
+            }
+
+            addCell("#" + item.id);
+            addCell("#" + item.order_id);
+            addCell(item.customer_name);
+            addCell(item.customer_email);
+            addCell(item.reason);
+            addCell(item.description || "Not provided");
+
+            // RETURN STATUS
+
+            const returnCell = document.createElement("td");
+
+            const returnBadge = document.createElement("span");
+
+            returnBadge.className =
+                "return-status " + returnStatusClass(item.status);
+
+            returnBadge.textContent = item.status || "Pending";
+
+            returnCell.appendChild(returnBadge);
+            row.appendChild(returnCell);
+
+            // REFUND STATUS
+
+            const refundCell = document.createElement("td");
+
+            const refundBadge = document.createElement("span");
+
+            refundBadge.className =
+                "return-status " +
+                returnStatusClass(item.refund_status);
+
+            refundBadge.textContent =
+                item.refund_status || "Not Applicable";
+
+            refundCell.appendChild(refundBadge);
+            row.appendChild(refundCell);
+
+            // ADMIN ACTION
+
+            const actionCell = document.createElement("td");
+
+            actionCell.className = "return-action";
+
+            const returnSelect = document.createElement("select");
+
+            [
+                "Pending",
+                "Approved",
+                "Rejected",
+                "Completed"
+            ].forEach(status => {
+
+                const option = document.createElement("option");
+
+                option.value = status;
+                option.textContent = status;
+
+                if (
+                    String(item.status).toLowerCase() ===
+                    status.toLowerCase()
+                ) {
+                    option.selected = true;
+                }
+
+                returnSelect.appendChild(option);
+
+            });
+
+            const refundSelect = document.createElement("select");
+
+            [
+                "Not Applicable",
+                "Pending",
+                "Processing",
+                "Refunded"
+            ].forEach(status => {
+
+                const option = document.createElement("option");
+
+                option.value = status;
+                option.textContent = status;
+
+                if (
+                    String(item.refund_status).toLowerCase() ===
+                    status.toLowerCase()
+                ) {
+                    option.selected = true;
+                }
+
+                refundSelect.appendChild(option);
+
+            });
+
+            const adminNote = document.createElement("textarea");
+
+            adminNote.placeholder = "Admin note...";
+            adminNote.value = item.admin_note || "";
+
+            const updateButton = document.createElement("button");
+
+            updateButton.type = "button";
+            updateButton.className = "return-update-btn";
+            updateButton.textContent = "Update Request";
+
+            updateButton.addEventListener("click", () => {
+
+                updateReturnRequest(
+                    item.id,
+                    returnSelect,
+                    refundSelect,
+                    adminNote,
+                    updateButton
+                );
+
+            });
+
+            actionCell.append(
+                returnSelect,
+                refundSelect,
+                adminNote,
+                updateButton
+            );
+
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+        message.style.color = "red";
+
+    }
+}
+
+
+// UPDATE RETURN REQUEST
+
+async function updateReturnRequest(
+    returnId,
+    returnSelect,
+    refundSelect,
+    adminNote,
+    button
+) {
+
+    const status = returnSelect.value;
+
+    const refundStatus = refundSelect.value;
+
+    const note = adminNote.value.trim();
+
+    if (
+        status === "Completed" &&
+        refundStatus !== "Refunded"
+    ) {
+
+        alert(
+            "Completed return ke liye Refund Status Refunded hona chahiye."
+        );
+
+        return;
+    }
+
+    if (
+        status === "Rejected" &&
+        refundStatus !== "Not Applicable"
+    ) {
+
+        alert(
+            "Rejected request ke liye Refund Status Not Applicable hona chahiye."
+        );
+
+        return;
+    }
+
+    if (!confirm("Update this return request?")) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+
+        const data = await apiRequest(
+            `/api/admin/returns/${returnId}/status`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    status: status,
+                    refund_status: refundStatus,
+                    admin_note: note
+                })
+            }
+        );
+
+        const message =
+            document.getElementById("returnAdminMessage");
+
+        message.textContent =
+            data.message || "Return request updated successfully!";
+
+        message.style.color = "green";
+
+        await loadAdminReturns();
+        async function loadAdminDashboard() {} 
+
+    } catch (error) {
+
+        const message =
+            document.getElementById("returnAdminMessage");
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+        button.disabled = false;
+        button.textContent = "Update Request";
+
+    }
+
+}
+
+// INITIALIZE
+
+loadAdminDashboard();
+loadCoupons();
+
+
+// ================= INVENTORY MANAGEMENT =================
+
+async function loadInventory() {
+    const table = document.getElementById("inventoryTable");
+    const message = document.getElementById("inventoryMessage");
+
+    if (!table) return;
+
+    table.innerHTML = `
+        <tr><td colspan="5">Loading inventory...</td></tr>
+    `;
+
+    try {
+        const response = await apiRequest("/api/admin/inventory");
+        const data = response.data || response;
+
+        if (!response.ok && !data.success) {
+            throw new Error(data.message || "Unable to load inventory");
+        }
+
+        const products = data.products || [];
+
+        document.getElementById("totalStockProducts").textContent =
+            data.total_products ?? products.length;
+
+        document.getElementById("lowStockProducts").textContent =
+            data.low_stock ?? 0;
+
+        document.getElementById("outStockProducts").textContent =
+            data.out_of_stock ?? 0;
+
+        if (products.length === 0) {
+            table.innerHTML = `
+                <tr><td colspan="5">No products found.</td></tr>
+            `;
+            message.textContent = "No inventory records found.";
+            return;
+        }
+
+        table.innerHTML = products.map(product => {
+            const stock = Number(product.stock || 0);
+
+            let statusClass = "return-completed";
+            if (stock === 0) statusClass = "return-rejected";
+            else if (stock <= 5) statusClass = "return-pending";
+
+            return `
+                <tr>
+                    <td>${product.id}</td>
+                    <td>${escapeHtml(product.name)}</td>
+                    <td>${stock}</td>
+                    <td>
+                        <span class="return-status ${statusClass}">
+                            ${escapeHtml(product.stock_status)}
+                        </span>
+                    </td>
+                    <td class="return-action">
+                        <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            id="stock-${product.id}"
+                            value="${stock}"
+                        >
+                        <button
+                            type="button"
+                            onclick="updateInventoryStock(${product.id})"
+                        >
+                            Update Stock
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        message.textContent = "Inventory loaded successfully.";
+
+    } catch (error) {
+        table.innerHTML = `
+            <tr><td colspan="5">Unable to load inventory.</td></tr>
+        `;
+        message.textContent = error.message;
+    }
+}
+
+
+async function updateInventoryStock(productId) {
+    const input = document.getElementById(`stock-${productId}`);
+    const newStock = Number(input.value);
+
+    if (!Number.isInteger(newStock) || newStock < 0) {
+        alert("Please enter a valid non-negative whole number.");
+        return;
+    }
+
+    if (!confirm(`Update product stock to ${newStock}?`)) {
+        return;
+    }
+
+    try {
+        const response = await apiRequest(
+            `/api/admin/inventory/${productId}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    stock: newStock
+                })
+            }
+        );
+
+        const data = response.data || response;
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Stock update failed");
+        }
+
+        alert("Stock updated successfully!");
+        await loadInventory();
+
+        // Refresh existing product list if available.
+        if (typeof loadProducts === "function") {
+            await loadProducts();
+        }
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// ======================================
+// FLASH SALE MANAGEMENT
+// ======================================
+
+function showFlashSaleMessage(message, success = false) {
+    const element = document.getElementById("flashSaleMessage");
+
+    element.textContent = message;
+    element.style.color = success ? "green" : "red";
+}
+
+function resetFlashSaleForm() {
+    document.getElementById("flashSaleForm").reset();
+    document.getElementById("flashSaleId").value = "";
+    document.getElementById("flashSaleFormTitle").textContent =
+        "Create Flash Sale";
+
+    document.getElementById("saveFlashSaleButton").textContent =
+        "Create Flash Sale";
+
+    showFlashSaleMessage("");
+}
+
+async function loadFlashProductOptions() {
+    const select = document.getElementById("flashProduct");
+
+    try {
+        const response = await apiRequest("/api/admin/products");
+        const products = Array.isArray(response)
+            ? response
+            : response.products || response.data || [];
+
+        select.innerHTML = '<option value="">Select Product</option>';
+
+        products.forEach(product => {
+            const option = document.createElement("option");
+            option.value = product.id;
+            option.textContent = product.name;
+            select.appendChild(option);
+        });
+
+    } catch (error) {
+        select.innerHTML =
+            '<option value="">Unable to load products</option>';
+
+        console.error(error);
+    }
+}
+
+async function loadFlashSales() {
+    const table = document.getElementById("flashSalesTable");
+    const message = document.getElementById("flashSaleListMessage");
+
+    try {
+        const response = await apiRequest("/api/admin/flash-sales");
+
+        const sales = response.flash_sales || response.data || [];
+
+        table.innerHTML = "";
+
+        if (!sales.length) {
+            table.innerHTML =
+                '<tr><td colspan="8">No flash sales found.</td></tr>';
+            return;
+        }
+
+        sales.forEach(sale => {
+            const row = document.createElement("tr");
+
+            const status = Number(sale.is_active) === 1;
+
+            row.innerHTML = `
+                <td>${escapeFlashText(sale.product_name)}</td>
+                <td>₹${Number(sale.original_price).toFixed(2)}</td>
+                <td>${Number(sale.discount_percentage)}%</td>
+                <td>₹${Number(sale.sale_price).toFixed(2)}</td>
+                <td>${escapeFlashText(sale.start_time)}</td>
+                <td>${escapeFlashText(sale.end_time)}</td>
+
+                <td>
+                    <span class="coupon-status ${
+                        status ? "coupon-active" : "coupon-inactive"
+                    }">
+                        ${status ? "ON" : "OFF"}
+                    </span>
+                </td>
+
+                <td>
+                    <button class="btn btn-primary"
+                        onclick="editFlashSale(${Number(sale.id)})">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-secondary"
+                        onclick="changeFlashSaleStatus(
+                            ${Number(sale.id)}, ${status ? 0 : 1}
+                        )">
+                        ${status ? "Turn OFF" : "Turn ON"}
+                    </button>
+
+                    <button class="btn btn-danger"
+                        onclick="deleteFlashSale(${Number(sale.id)})">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            table.appendChild(row);
+        });
+
+        message.textContent = "";
+
+    } catch (error) {
+        table.innerHTML =
+            '<tr><td colspan="8">Unable to load flash sales.</td></tr>';
+
+        message.textContent = error.message;
+    }
+}
+
+function escapeFlashText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function toDateTimeLocal(value) {
+    if (!value) return "";
+
+    const date = new Date(String(value).replace(" ", "T"));
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    const localDate = new Date(
+        date.getTime() - date.getTimezoneOffset() * 60000
+    );
+
+    return localDate.toISOString().slice(0, 16);
+}
+
+async function editFlashSale(id) {
+    try {
+        const response = await apiRequest("/api/admin/flash-sales");
+        const sales = response.flash_sales || response.data || [];
+
+        const sale = sales.find(item => Number(item.id) === Number(id));
+
+        if (!sale) {
+            alert("Flash sale not found.");
+            return;
+        }
+
+        document.getElementById("flashSaleId").value = sale.id;
+        document.getElementById("flashProduct").value = sale.product_id;
+        document.getElementById("flashDiscount").value =
+            sale.discount_percentage;
+
+        document.getElementById("flashStart").value =
+            toDateTimeLocal(sale.start_time);
+
+        document.getElementById("flashEnd").value =
+            toDateTimeLocal(sale.end_time);
+
+        document.getElementById("flashSaleFormTitle").textContent =
+            "Edit Flash Sale";
+
+        document.getElementById("saveFlashSaleButton").textContent =
+            "Update Flash Sale";
+
+        document.getElementById("flashSaleManagement")
+            .scrollIntoView({ behavior: "smooth" });
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+document.getElementById("flashSaleForm").addEventListener(
+    "submit",
+    async function(event) {
+        event.preventDefault();
+
+        const id = document.getElementById("flashSaleId").value;
+
+        const productId = document.getElementById("flashProduct").value;
+        const discount = Number(
+            document.getElementById("flashDiscount").value
+        );
+
+        const start = document.getElementById("flashStart").value;
+        const end = document.getElementById("flashEnd").value;
+
+        if (!productId || !start || !end) {
+            showFlashSaleMessage("Please fill all fields.");
+            return;
+        }
+
+        if (discount <= 0 || discount >= 100) {
+            showFlashSaleMessage("Discount must be between 1 and 99%.");
+            return;
+        }
+
+        if (new Date(end) <= new Date(start)) {
+            showFlashSaleMessage("End time must be after start time.");
+            return;
+        }
+
+        const payload = {
+            product_id: Number(productId),
+            discount_percentage: discount,
+            start_time: start,
+            end_time: end
+        };
+
+        try {
+            const url = id
+                ? `/api/admin/flash-sales/${id}`
+                : "/api/admin/flash-sales";
+
+            const method = id ? "PUT" : "POST";
+
+            const response = await apiRequest(url, {
+                method: method,
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.success === false) {
+                throw new Error(response.message || "Unable to save sale.");
+            }
+
+            showFlashSaleMessage(
+                response.message || "Flash sale saved successfully!",
+                true
+            );
+
+            resetFlashSaleForm();
+            await loadFlashSales();
+
+        } catch (error) {
+            showFlashSaleMessage(error.message);
+        }
+    }
+);
+
+async function changeFlashSaleStatus(id, status) {
+    const action = status === 1 ? "ON" : "OFF";
+
+    if (!confirm(`Are you sure you want to turn this flash sale ${action}?`)) {
+        return;
+    }
+
+    try {
+        const response = await apiRequest(
+            `/api/admin/flash-sales/${id}/status`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    is_active: Boolean(status)
+                })
+            }
+        );
+
+        if (response.success === false) {
+            throw new Error(response.message || "Unable to update status.");
+        }
+
+        await loadFlashSales();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function deleteFlashSale(id) {
+    if (!confirm("Are you sure you want to delete this flash sale?")) {
+        return;
+    }
+
+    try {
+        const response = await apiRequest(
+            `/api/admin/flash-sales/${id}`,
+            { method: "DELETE" }
+        );
+
+        if (response.success === false) {
+            throw new Error(response.message || "Unable to delete sale.");
+        }
+
+        await loadFlashSales();
+        resetFlashSaleForm();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// Load Flash Sales
+loadFlashProductOptions();
+loadFlashSales();
+
+</script>
+
+</body>
+</html>
